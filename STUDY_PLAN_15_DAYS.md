@@ -1,31 +1,34 @@
 # 15-day revision plan: one HLD a day + Phases 1–5 (2026-12-02 → 2026-12-16)
 
-About 2¼–2¾ hours a day. **Order:** HLD (55 min) → LLD on the days that have one (35 min) → module revision → wrap up (10 min).
+About 2½–3 hours a day. **Order, every day:** 1. revision of all the day's modules → 2. one checkpoint (10–15 questions, 25 min) → 3. LLD, if the day has one (35 min) → 4. HLD (55 min) → wrap up (10 min).
 Phase 6 (AI coding) and Phase 7 (mocks) start once this plan is finished; see "After day 15" below.
 
 ## How each block works
-- **HLD (45 min design + 10 min review):** prompt only, you drive: FRs → NFRs → short capacity table → API → high-level design → deep dives → failures. Redo = from memory, then compare with the saved doc and diagram. New = save in `m20-hld-cases-2/designs/`.
-- **LLD (35 min):** problem statement only → clarify → requirements → entities → service signatures → main flow and concurrency. Then compare with the M3 README. Design only.
-- **Revision:** read the module's README and files → answer recall questions without looking ("done when" + open questions in PROGRESS.md + CP2 weak list) → grade → fix the README. Under 6/10 = a 5-minute retry the next day.
+- **1. Revision:** finish all the day's modules, going through each README and its files one topic at a time.
+- **2. Checkpoint (25 min):** one round after all the day's modules are revised. 10–15 short questions, notes closed, mixed across those modules ("done when" + open questions in PROGRESS.md + CP2 weak list). Graded /10 per module; fix the README for anything wrong. Under 6/10 = a 5-minute retry the next day.
+- **3. LLD (35 min):** problem statement only → clarify → requirements → entities → service signatures → main flow and concurrency. Then compare with the M3 README. Design only.
+- **4. HLD (45 min design + 10 min review):** prompt only, you drive: FRs → NFRs → short capacity table → API → high-level design → deep dives → failures. Redo = from memory, then compare with the saved doc and diagram. New = save in `m20-hld-cases-2/designs/`.
 
 ## Schedule
-| Day | Date | HLD | LLD | Revise (minutes) |
-|---|---|---|---|---|
-| 1 | Wed 12-02 | URL shortener | — | M1 (25), M2 (50) |
-| 2 | Thu 12-03 | Uber | **Parking Lot** | M5 (45) |
-| 3 | Fri 12-04 | Ticketmaster | **Movie Ticket Booking** | M6 (60) |
-| 4 | Sat 12-05 | Dropbox (new) | — | M4 coding problems (45), M7 (40) |
-| 5 | Sun 12-06 | Twitter / news feed | **Expense Sharing** | M8 (40), M9 (20) |
-| 6 | Mon 12-07 | Top-K / ad clicks (new) | **ATM** | M10 (25), M11 (35) |
-| 7 | Tue 12-08 | Payment system | **Hotel Room Booking** | M12 (20), M13 (40) |
-| 8 | Wed 12-09 | Job scheduler | — | M14 (45), M15 (40) |
-| 9 | Thu 12-10 | Notification system | **Notification Service** | M16 (55) |
-| 10 | Fri 12-11 | Google Docs | — | M17 (45), M18 (40) |
-| 11 | Sat 12-12 | Tenant rollouts (new, M19 S8–S9) | — | M19 patterns (35), M20 (10), M21 (45) |
-| 12 | Sun 12-13 | AI chat over company docs | — | M22 (40), `Phase4.Rag` (25), M23 (25) |
-| 13 | Mon 12-14 | Hybrid router | — | M24 + `Phase4.Agents` (50), M25 + `Phase4.ProductionAi` (45) |
-| 14 | Tue 12-15 | WhatsApp | — | Phase 5: 001–009 (90) |
-| 15 | Wed 12-16 | YouTube / Netflix | — | Phase 5: 010–018 (90) |
+Revision minutes include 10 of the checkpoint's 25 minutes; the other 15 are extra. Work left to right.
+
+| Day | Date | 1. Revise (minutes) | 2. Checkpoint | 3. LLD | 4. HLD |
+|---|---|---|---|---|---|
+| 1 | Wed 12-02 | M1 (25), M2 (50) | 10–15 questions | — | URL shortener |
+| 2 | Thu 12-03 | M5 (45) | 10–15 questions | **Parking Lot** | Uber |
+| 3 | Fri 12-04 | M6 (60) | 10–15 questions | **Movie Ticket Booking** | Ticketmaster |
+| 4 | Sat 12-05 | M4 coding problems (45), M7 (40) | 10–15 questions | — | Dropbox (new) |
+| 5 | Sun 12-06 | M8 (40), M9 (20) | 10–15 questions | **Expense Sharing** | Twitter / news feed |
+| 6 | Mon 12-07 | M10 (25), M11 (35) | 10–15 questions | **ATM** | Top-K / ad clicks (new) |
+| 7 | Tue 12-08 | M12 (20), M13 (40) | 10–15 questions | **Hotel Room Booking** | Payment system |
+| 8 | Wed 12-09 | M14 (45), M15 (40) | 10–15 questions | — | Job scheduler |
+| 9 | Thu 12-10 | M16 (55) | 10–15 questions | **Notification Service** | Notification system |
+| 10 | Fri 12-11 | M17 (45), M18 (40) | 10–15 questions | — | Google Docs |
+| 11 | Sat 12-12 | M19 patterns (35), M20 (10), M21 (45) | 10–15 questions | — | Tenant rollouts (new, M19 S8–S9) |
+| 12 | Sun 12-13 | M22 (40), `Phase4.Rag` (25), M23 (25) | 10–15 questions | — | AI chat over company docs |
+| 13 | Mon 12-14 | M24 + `Phase4.Agents` (50), M25 + `Phase4.ProductionAi` (45) | 10–15 questions | — | Hybrid router |
+| 14 | Tue 12-15 | Phase 5: 001–009 (90) | 10–15 questions | — | WhatsApp |
+| 15 | Wed 12-16 | Phase 5: 010–018 (90) | 10–15 questions | — | YouTube / Netflix |
 
 ## What to revise, by folder
 ### Phase 1
@@ -75,7 +78,7 @@ Phase 6 (AI coding) and Phase 7 (mocks) start once this plan is finished; see "A
 - [ ] **015–018** (day 15): read leveling, resume rewrite, job search, negotiation; list the to-dos
 
 ## If you run short
-Never drop the HLD. Skip re-reading first: answer recall questions, then read only what you missed.
+Never drop the HLD or the checkpoint. Shorten the re-reading: take the checkpoint first, then read only what you missed. Stop revision at its time limit so the HLD still gets its full 55 minutes.
 
 ## After day 15: Phases 6 and 7
 I start these once the 15-day plan is finished, in this order:
@@ -97,7 +100,7 @@ I start these once the 15-day plan is finished, in this order:
 `capstone/` and `notes/` contain only a README and `tools/` holds diagram scripts, so there is nothing to revise there.
 
 ## Scores (fill in as you go)
-| Day | HLD /10 | LLD /10 | Revision /10 per module | Retry next day |
+| Day | Checkpoint /10 per module | LLD /10 | HLD /10 | Retry next day |
 |---|---|---|---|---|
 | 1 | | | | |
 | 2 | | | | |
