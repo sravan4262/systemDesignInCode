@@ -1,39 +1,39 @@
 # 15-day revision plan: one HLD a day + Phases 1–5 (2026-12-02 → 2026-12-16)
 
-About 2½–3 hours a day. **Order, every day:** 1. revision of all the day's modules → 2. one checkpoint (10–15 questions, 25 min) → 3. LLD, if the day has one (35 min) → 4. HLD (55 min) → wrap up (10 min).
+About 2½–3 hours a day. **Order, every day:** 1. revision of all the day's modules → 2. one checkpoint (10 questions, 20 min) → 3. LLD, if the day has one (35 min) → 4. HLD (55 min) → wrap up (10 min).
 Phase 6 (AI coding) and Phase 7 (mocks) start once this plan is finished; see "After day 15" below.
 
 ## How each block works
 - **1. Revision:** finish all the day's modules, going through each README and its files one topic at a time.
-- **2. Checkpoint (25 min):** one round after all the day's modules are revised. 10–15 short questions, notes closed, mixed across those modules ("done when" + open questions in PROGRESS.md + CP2 weak list). Graded /10 per module; fix the README for anything wrong. Under 6/10 = a 5-minute retry the next day.
+- **2. Checkpoint (20 min):** one round after all the day's modules are revised. 10 short questions, notes closed, mixed across those modules ("done when" + open questions in PROGRESS.md + CP2 weak list). Graded /10 per module on overall reasoning, like a human interviewer, not on small details; fix the README for anything wrong. Under 6/10 = a 5-minute retry the next day.
 - **3. LLD (35 min):** problem statement only → clarify → requirements → entities → service signatures → main flow and concurrency. Then compare with the M3 README. Design only.
 - **4. HLD (45 min design + 10 min review):** prompt only, you drive: FRs → NFRs → short capacity table → API → high-level design → deep dives → failures. Redo = from memory, then compare with the saved doc and diagram. New = save in `m20-hld-cases-2/designs/`.
 
 ## Schedule
-Revision minutes include 10 of the checkpoint's 25 minutes; the other 15 are extra. Work left to right.
+Revision minutes include 10 of the checkpoint's 20 minutes; the other 10 are extra. Work left to right.
 
 | Day | Date | 1. Revise (minutes) | 2. Checkpoint | 3. LLD | 4. HLD |
 |---|---|---|---|---|---|
-| 1 | Wed 12-02 | M1 (25), M2 (50) | 10–15 questions | — | URL shortener |
-| 2 | Thu 12-03 | M5 (45) | 10–15 questions | **Parking Lot** | Uber |
-| 3 | Fri 12-04 | M6 (60) | 10–15 questions | **Movie Ticket Booking** | Ticketmaster |
-| 4 | Sat 12-05 | M4 coding problems (45), M7 (40) | 10–15 questions | — | Dropbox (new) |
-| 5 | Sun 12-06 | M8 (40), M9 (20) | 10–15 questions | **Expense Sharing** | Twitter / news feed |
-| 6 | Mon 12-07 | M10 (25), M11 (35) | 10–15 questions | **ATM** | Top-K / ad clicks (new) |
-| 7 | Tue 12-08 | M12 (20), M13 (40) | 10–15 questions | **Hotel Room Booking** | Payment system |
-| 8 | Wed 12-09 | M14 (45), M15 (40) | 10–15 questions | — | Job scheduler |
-| 9 | Thu 12-10 | M16 (55) | 10–15 questions | **Notification Service** | Notification system |
-| 10 | Fri 12-11 | M17 (45), M18 (40) | 10–15 questions | — | Google Docs |
-| 11 | Sat 12-12 | M19 patterns (35), M20 (10), M21 (45) | 10–15 questions | — | Tenant rollouts (new, M19 S8–S9) |
-| 12 | Sun 12-13 | M22 (40), `Phase4.Rag` (25), M23 (25) | 10–15 questions | — | AI chat over company docs |
-| 13 | Mon 12-14 | M24 + `Phase4.Agents` (50), M25 + `Phase4.ProductionAi` (45) | 10–15 questions | — | Hybrid router |
-| 14 | Tue 12-15 | Phase 5: 001–009 (90) | 10–15 questions | — | WhatsApp |
-| 15 | Wed 12-16 | Phase 5: 010–018 (90) | 10–15 questions | — | YouTube / Netflix |
+| 1 | Wed 12-02 | M1 (25), M2 (50) | 10 questions | — | URL shortener |
+| 2 | Thu 12-03 | M5 (45) | 10 questions | **Parking Lot** | Uber |
+| 3 | Fri 12-04 | M6 (60) | 10 questions | **Movie Ticket Booking** | Ticketmaster |
+| 4 | Sat 12-05 | M4 coding problems (45), M7 (40) | 10 questions | — | Dropbox (new) |
+| 5 | Sun 12-06 | M8 (40), M9 (20) | 10 questions | **Expense Sharing** | Twitter / news feed |
+| 6 | Mon 12-07 | M10 (25), M11 (35) | 10 questions | **ATM** | Top-K / ad clicks (new) |
+| 7 | Tue 12-08 | M12 (20), M13 (40) | 10 questions | **Hotel Room Booking** | Payment system |
+| 8 | Wed 12-09 | M14 (45), M15 (40) | 10 questions | — | Job scheduler |
+| 9 | Thu 12-10 | M16 (55) | 10 questions | **Notification Service** | Notification system |
+| 10 | Fri 12-11 | M17 (45), M18 (40) | 10 questions | — | Google Docs |
+| 11 | Sat 12-12 | M19 patterns (35), M20 (10), M21 (45) | 10 questions | — | Tenant rollouts (new, M19 S8–S9) |
+| 12 | Sun 12-13 | M22 (40), `Phase4.Rag` (25), M23 (25) | 10 questions | — | AI chat over company docs |
+| 13 | Mon 12-14 | M24 + `Phase4.Agents` (50), M25 + `Phase4.ProductionAi` (45) | 10 questions | — | Hybrid router |
+| 14 | Tue 12-15 | Phase 5: 001–009 (90) | 10 questions | — | WhatsApp |
+| 15 | Wed 12-16 | Phase 5: 010–018 (90) | 10 questions | — | YouTube / Netflix |
 
 ## What to revise, by folder
 ### Phase 1
-- [ ] **M1** (day 1): README; `SolidPrinciples/`: encapsulation, SRP, OCP, LSP, ISP, DIP
-- [ ] **M2** (day 1): README; `DesignPatterns/`: Strategy, Factory, Builder, Singleton, Adapter, Observer, Command, Chain of Responsibility, Repository/UoW. Open items: Q3, Q5, Q10
+- [x] **M1** (day 1): README; `SolidPrinciples/`: encapsulation, SRP, OCP, LSP, ISP, DIP
+- [ ] **M2** (day 1): README; `DesignPatterns/`: Strategy, Factory, Builder, Singleton, Adapter, Observer, Command, Chain of Responsibility, State, Repository/UoW. Open items: Q3, Q5, Q10
 - [ ] **M3**, one problem per session:
   - [ ] Parking Lot (day 2): `ParkingLotDesign.cs`; allocation race, double exit
   - [ ] Movie Ticket (day 3): ShowSeat, atomic hold; same day as Ticketmaster
@@ -102,7 +102,7 @@ I start these once the 15-day plan is finished, in this order:
 ## Scores (fill in as you go)
 | Day | Checkpoint /10 per module | LLD /10 | HLD /10 | Retry next day |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | M1: 8 · M2: not answered | — | URL shortener: 7 (trade-offs only; design self-practiced) | M2 checkpoint (skipped by choice); regions: 6.5, redo data loss vs. failed write, sync replication |
 | 2 | | | | |
 | 3 | | | | |
 | 4 | | | | |

@@ -106,7 +106,17 @@ _One entry per topic, written in your own words after the 7-step concept walkthr
 - **Key points:** The request goes forward unchanged; the result comes back through the returns. Cheap checks first, slow external calls last. Linked (`SetNext`) or list/loop style. ASP.NET Core middleware is CoR (`[Authorize]` is just metadata the authorization middleware reads). If the user needs ALL errors at once, collect them instead (FluentValidation).
 - **Code:** `src/M02.Checkout/DesignPatterns/ChainOfResponsibility.cs`
 
-_Dropped by choice: State, Decorator._
+#### State
+_Added 2026-12-02 during revision (drafted by Claude; rewrite in your own words)._
+- **In plain words:** An object behaves differently depending on the state it's in. Each state is its own class and the object delegates to the current one.
+- **Problem it solves:** Every method repeats the same status checks; a new state means editing all of them.
+- **Analogy:** A phone's power button: the same press wakes it or locks it.
+- **Diagram:** `Idle → CardInserted → Authenticated → Idle`; 3rd wrong PIN → `CardRetained`; Withdraw before PIN → rejected, state unchanged. Last cash dispensed → `OutOfService`, which rejects everything. (The code shows CardInserted, Authenticated and OutOfService.)
+- **Key points:** State vs. Strategy = intent: a state changes over the object's life and can pick the next one; a strategy is picked by the caller or config. Across servers, guard the transition with a conditional `UPDATE ... WHERE Status = ...`.
+- **When not to use it:** Few states with little behavior: an enum with guarded transitions.
+- **Code:** `src/M02.Checkout/DesignPatterns/State.cs`
+
+_Dropped by choice: Decorator._
 
 #### <Topic name>
 - **In plain words:**
@@ -211,6 +221,11 @@ _Parked here while going through the patterns, answered together at the end of t
 3. A form must show ALL validation errors at once. Is CoR still the right fit? What would you use?
 4. How is ASP.NET Core middleware an example of this pattern?
 5. What actually enforces `[Authorize]`, and why is that Chain of Responsibility?
+
+**State**
+1. State and Strategy look almost identical in code. How do you tell them apart?
+2. The ATM needs a new `OutOfService` state. What changes with the enum + `if` version, and with State?
+3. An order has `Pending → Paid → Cancelled` and only needs to block invalid moves. Would you use State? Why?
 
 **Repository / Unit of Work on EF Core**
 1. "Would you put a repository on top of EF Core?" Give the senior answer (not "always", not "never").

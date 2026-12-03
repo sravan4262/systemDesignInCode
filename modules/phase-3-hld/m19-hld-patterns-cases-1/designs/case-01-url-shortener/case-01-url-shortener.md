@@ -97,3 +97,12 @@ The decisions were good: random code + 409 retry, a new code per request, 302 + 
 - **Estimates:** the per-month numbers were treated as per day (1,000 writes/s instead of 40/s), and storage was computed from reads instead of writes.
 - **Diagram:** the redirect service didn't look anything up (no Redis or Cosmos arrow); the services were duplicated (2 get + 2 post + 1 redirect) instead of create + redirect, with regions drawn as boxes.
 - **Text vs. decisions:** "same code for the same URL" and "strong read replicas" contradicted what was agreed; the API used action names and a JSON response instead of `GET /{code}` → 302.
+
+## Day 1 redo: trade-offs and regions (2026-12-02)
+Trade-offs 7/10 (design practiced alone, not reviewed); region scenarios 6.5/10.
+- **Gap:** several write regions let two regions accept the same alias. One write region (or one owner per alias) keeps it unique; hot reads are served by regional caches and replicas.
+- **Read your own write:** on a local miss, check the write region once before 404.
+- **Data loss** = the user saw 201 and the link is gone. A failed or timed-out create isn't: retry with the same idempotency key.
+- **Async vs. sync replication:** async can lose confirmed links if the region dies; sync (copy first, then 201) doesn't, but adds latency and can block creates when the other region is down.
+- **Old write region returns:** block its writes (fencing) → sync → optional switch (pause writes for seconds) → demote the other to replica.
+- **Still open:** Europe (sync replica) goes down: what happens to creates, European redirects, and what would you change?
