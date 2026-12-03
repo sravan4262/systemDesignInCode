@@ -33,12 +33,12 @@ Revision minutes include 10 of the checkpoint's 20 minutes; the other 10 are ext
 ## What to revise, by folder
 ### Phase 1
 - [x] **M1** (day 1): README; `SolidPrinciples/`: encapsulation, SRP, OCP, LSP, ISP, DIP
-- [ ] **M2** (day 1): README; `DesignPatterns/`: Strategy, Factory, Builder, Singleton, Adapter, Observer, Command, Chain of Responsibility, State, Repository/UoW. Open items: Q3, Q5, Q10
+- [x] **M2** (day 1; checkpoint dropped by choice): README; `DesignPatterns/`: Strategy, Factory, Builder, Singleton, Adapter, Observer, Command, Chain of Responsibility, State, Repository/UoW. Open items: Q3, Q5, Q10
 - [ ] **M3**, one problem per session:
   - [ ] Parking Lot (day 2): `ParkingLotDesign.cs`; allocation race, double exit
   - [ ] Movie Ticket (day 3): ShowSeat, atomic hold; same day as Ticketmaster
   - [ ] Expense Sharing (day 5): split strategies, pair balances, rounding
-  - [ ] ATM (day 6): State pattern, authorize → dispense → confirm; finish the skipped services
+  - [ ] ATM (day 6): State pattern (revisit from M2, with its quick check), authorize → dispense → confirm; finish the skipped services
   - [ ] Hotel Booking (day 7): RoomInventory per night, all nights or none
   - [ ] Notification Service (day 9): only clarified so far; finish the design; compare with the HLD
 - [ ] **M4** (day 4): README; `LruCache`, `TokenBucketRateLimiter`, `SlidingWindowRateLimiter`, `KeyValueStore`, `Primitives/`; Channels and logger concepts
@@ -102,7 +102,7 @@ I start these once the 15-day plan is finished, in this order:
 ## Scores (fill in as you go)
 | Day | Checkpoint /10 per module | LLD /10 | HLD /10 | Retry next day |
 |---|---|---|---|---|
-| 1 | M1: 8 · M2: not answered | — | URL shortener: 7 (trade-offs only; design self-practiced) | M2 checkpoint (skipped by choice); regions: 6.5, redo data loss vs. failed write, sync replication |
+| 1 | M1: 8 · M2: not answered | — | URL shortener: 7 (trade-offs only; design self-practiced) | regions: 6.5, redo data loss vs. failed write, sync replication |
 | 2 | | | | |
 | 3 | | | | |
 | 4 | | | | |
