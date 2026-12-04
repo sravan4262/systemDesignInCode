@@ -29,6 +29,11 @@ _One entry per topic, written in your own words after the 7-step concept walkthr
 - **N+1:** list query + one query per row (lazy loading, queries in loops). Fix: projection (`Select`), `Include`, batch with `IN`; `AsSplitQuery` for cartesian explosion; detect by logging SQL.
 - **DbContext lifetime:** unit of work + change tracker, not thread-safe, scoped per request; one operation at a time; factory for background/parallel; new context or `ChangeTracker.Clear()` per batch; `AddDbContextPool` reuses instances (no per-request state).
 
+#### Part 2 and checkpoint (2026-12-03): 6.5/10
+- **New topics:** GC generations + LOH, `Task` vs. `ValueTask`, Options (`IOptionsMonitor` for live config in a singleton), EF tracking vs. `AsNoTracking`.
+- **Strong:** starvation, await = throughput, middleware order, N+1.
+- **Fix:** a singleton creates a scope or context per unit of work (never one for its whole life); one context per parallel query; a .NET leak = something still references the object; concurrent edits = last save wins by default, so use `rowversion` (don't hold a lock while a person edits).
+
 #### <Topic name>
 - **In plain words:**
 - **Problem it solves:**

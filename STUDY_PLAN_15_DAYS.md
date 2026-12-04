@@ -10,39 +10,39 @@ Phase 6 (AI coding) and Phase 7 (mocks) start once this plan is finished; see "A
 - **4. HLD (45 min design + 10 min review):** prompt only, you drive: FRs → NFRs → short capacity table → API → high-level design → deep dives → failures. Redo = from memory, then compare with the saved doc and diagram. New = save in `m20-hld-cases-2/designs/`.
 
 ## Schedule
-Revision minutes include 10 of the checkpoint's 20 minutes; the other 10 are extra. Work left to right.
+Revision minutes include 10 of the checkpoint's 20 minutes; the other 10 are extra. Work left to right. HLDs go in case order.
 
 | Day | Date | 1. Revise (minutes) | 2. Checkpoint | 3. LLD | 4. HLD |
 |---|---|---|---|---|---|
-| 1 | Wed 12-02 | M1 (25), M2 (50) | 10 questions | — | URL shortener |
-| 2 | Thu 12-03 | M5 (45) | 10 questions | **Parking Lot** | Uber |
-| 3 | Fri 12-04 | M6 (60) | 10 questions | **Movie Ticket Booking** | Ticketmaster |
-| 4 | Sat 12-05 | M4 coding problems (45), M7 (40) | 10 questions | — | Dropbox (new) |
-| 5 | Sun 12-06 | M8 (40), M9 (20) | 10 questions | **Expense Sharing** | Twitter / news feed |
-| 6 | Mon 12-07 | M10 (25), M11 (35) | 10 questions | **ATM** | Top-K / ad clicks (new) |
-| 7 | Tue 12-08 | M12 (20), M13 (40) | 10 questions | **Hotel Room Booking** | Payment system |
-| 8 | Wed 12-09 | M14 (45), M15 (40) | 10 questions | — | Job scheduler |
-| 9 | Thu 12-10 | M16 (55) | 10 questions | **Notification Service** | Notification system |
-| 10 | Fri 12-11 | M17 (45), M18 (40) | 10 questions | — | Google Docs |
-| 11 | Sat 12-12 | M19 patterns (35), M20 (10), M21 (45) | 10 questions | — | Tenant rollouts (new, M19 S8–S9) |
-| 12 | Sun 12-13 | M22 (40), `Phase4.Rag` (25), M23 (25) | 10 questions | — | AI chat over company docs |
-| 13 | Mon 12-14 | M24 + `Phase4.Agents` (50), M25 + `Phase4.ProductionAi` (45) | 10 questions | — | Hybrid router |
-| 14 | Tue 12-15 | Phase 5: 001–009 (90) | 10 questions | — | WhatsApp |
-| 15 | Wed 12-16 | Phase 5: 010–018 (90) | 10 questions | — | YouTube / Netflix |
+| 1 | Wed 12-02 | M1 (25), M2 (50) | 10 questions | — | URL shortener (case 1) |
+| 2 | Thu 12-03 | M5 (45) | 10 questions | **Parking Lot** | WhatsApp (case 2) |
+| 3 | Fri 12-04 | M6 (60) | 10 questions | **Movie Ticket Booking** | Twitter / news feed (case 3) |
+| 4 | Sat 12-05 | M4 coding problems (45), M7 (40) | 10 questions | — | YouTube / Netflix (case 4) |
+| 5 | Sun 12-06 | M8 (40), M9 (20) | 10 questions | **Expense Sharing** | Uber (case 5) |
+| 6 | Mon 12-07 | M10 (25), M11 (35) | 10 questions | **ATM** | Ticketmaster (case 6) |
+| 7 | Tue 12-08 | M12 (20), M13 (40) | 10 questions | **Hotel Room Booking** | Payment system (case 7) |
+| 8 | Wed 12-09 | M14 (45), M15 (40) | 10 questions | — | Notification system (case 8) |
+| 9 | Thu 12-10 | M16 (55) | 10 questions | **Notification Service** | Top-K / ad clicks (case 9, new) |
+| 10 | Fri 12-11 | M17 (45), M18 (40) | 10 questions | — | Dropbox (case 10, new) |
+| 11 | Sat 12-12 | M19 patterns (35), M20 (10), M21 (45) | 10 questions | — | Google Docs (case 11) |
+| 12 | Sun 12-13 | M22 (40), `Phase4.Rag` (25), M23 (25) | 10 questions | — | AI chat over company docs (case 12) |
+| 13 | Mon 12-14 | M24 + `Phase4.Agents` (50), M25 + `Phase4.ProductionAi` (45) | 10 questions | — | Tenant rollouts (new, M19 S8–S9) |
+| 14 | Tue 12-15 | Phase 5: 001–009 (90) | 10 questions | — | Job scheduler (M20) |
+| 15 | Wed 12-16 | Phase 5: 010–018 (90) | 10 questions | — | Hybrid router (M25) |
 
 ## What to revise, by folder
 ### Phase 1
 - [x] **M1** (day 1): README; `SolidPrinciples/`: encapsulation, SRP, OCP, LSP, ISP, DIP
 - [x] **M2** (day 1; checkpoint dropped by choice): README; `DesignPatterns/`: Strategy, Factory, Builder, Singleton, Adapter, Observer, Command, Chain of Responsibility, State, Repository/UoW. Open items: Q3, Q5, Q10
 - [ ] **M3**, one problem per session:
-  - [ ] Parking Lot (day 2): `ParkingLotDesign.cs`; allocation race, double exit
-  - [ ] Movie Ticket (day 3): ShowSeat, atomic hold; same day as Ticketmaster
+  - [x] Parking Lot (day 2): `ParkingLotDesign.cs`; allocation race, double exit
+  - [ ] Movie Ticket (day 3): ShowSeat, atomic hold (Ticketmaster HLD is day 6)
   - [ ] Expense Sharing (day 5): split strategies, pair balances, rounding
   - [ ] ATM (day 6): State pattern (revisit from M2, with its quick check), authorize → dispense → confirm; finish the skipped services
   - [ ] Hotel Booking (day 7): RoomInventory per night, all nights or none
-  - [ ] Notification Service (day 9): only clarified so far; finish the design; compare with the HLD
+  - [ ] Notification Service (day 9): only clarified so far; finish the design; compare with the notification HLD (day 8)
 - [ ] **M4** (day 4): README; `LruCache`, `TokenBucketRateLimiter`, `SlidingWindowRateLimiter`, `KeyValueStore`, `Primitives/`; Channels and logger concepts
-- [ ] **M5** (day 2): README; `M05.Api`, `M05.Runtime`. The 6 hot topics, then a first pass on GC, ValueTask, Options, EF tracking
+- [x] **M5** (day 2): README; `M05.Api`, `M05.Runtime`. The 6 hot topics, then a first pass on GC, ValueTask, Options, EF tracking
 
 ### Phase 2 (also use `phase-7-mocks/checkpoints/CP2-mock.md` as the weak list)
 - [ ] **M6** (day 3): README; `sharding-request-flow.md`; `HashShardRouting`, `ReadWriteRouting`, `ShardRouting`, `ShardedApi`, `TenantMove`
@@ -61,14 +61,14 @@ Revision minutes include 10 of the checkpoint's 20 minutes; the other 10 are ext
 - [ ] **M17** (day 10): `ConsistentHashing.cs`; consistency, quorums, Raft, Bloom; the 4 unanswered done-when questions
 - [ ] **M18** (day 10): contexts, aggregates, architecture styles, migrations; skipped checks
 - [ ] **M19** (day 11): patterns 1–7; its 9 saved cases are the daily HLDs
-- [ ] **M20** (day 11): the 4 done-when questions; `job-scheduler` is the day 8 HLD
+- [ ] **M20** (day 11): the 4 done-when questions; `job-scheduler` is the day 14 HLD
 - [ ] **M21** (day 11): multi-region, multi-tenancy, containers, K8s gaps, compute, delivery, trade-offs
 
 ### Phase 4
 - [ ] **M22** (day 12): README, `OrderChatController`; retry Q1–Q3; `Phase4.Rag`: Ingestion, Query, Controllers
 - [ ] **M23** (day 12): TTFT vs. total time, precision/recall
 - [ ] **M24** (day 13): `Phase4.Agents`: Support, Workflow, MultiAgent, Memory, Domain, Traces, Evals, Mcp; unanswered build 2 checks
-- [ ] **M25** (day 13): `Phase4.ProductionAi`: Guardrails, Security, CostLatency; `guardrails-checklist`, `security-checklist`; `ai-chat-company-docs` and `hybrid-router` are the day 12–13 HLDs
+- [ ] **M25** (day 13): `Phase4.ProductionAi`: Guardrails, Security, CostLatency; `guardrails-checklist`, `security-checklist`; `ai-chat-company-docs` is the day 12 HLD and `hybrid-router` the day 15 HLD
 
 ### Phase 5
 - [ ] **001–004** (day 14): start here, growth, conflict, ownership: say each saved answer aloud; B1 under 3 min
@@ -103,7 +103,7 @@ I start these once the 15-day plan is finished, in this order:
 | Day | Checkpoint /10 per module | LLD /10 | HLD /10 | Retry next day |
 |---|---|---|---|---|
 | 1 | M1: 8 · M2: not answered | — | URL shortener: 7 (trade-offs only; design self-practiced) | regions: 6.5, redo data loss vs. failed write, sync replication |
-| 2 | | | | |
+| 2 | M5: 6.5 | Parking Lot: 7 | WhatsApp: self-assessed as good, not scored | DbContext in singletons/parallel; EF concurrent edits |
 | 3 | | | | |
 | 4 | | | | |
 | 5 | | | | |

@@ -29,6 +29,7 @@ _One entry per topic, written in your own words after the 7-step concept walkthr
 - **Concurrency:** check-then-act race; `lock` around allocation only (small critical section); across servers → atomic `UPDATE ... WHERE IsEmpty = 1`, check rows affected.
 - **Lessons:** signatures = inputs the caller knows, outputs the service decides (never pass `isEmpty`, `status`, new ids). In LLD rounds use in-memory structures behind an interface; mention the DB, don't build it. Discussion rounds: code only the core 30–50 lines.
 - **Code:** `src/M03.ParkingLot/ParkingLotDesign.cs`
+- **Redo 2026-12-03: 7/10** (`src/M03.ParkingLot/ParkingLotPractice.cs`; `AssignSpot2` and `MakePayment2` written by Claude from the review). Structures: spot type → priority queue by distance; reservations by key; payments by the caller's Guid. Fix next time: check + act in one lock; keep the provider call outside it; timeout = same key, declined = new key; free the spot only once; put every interviewer answer into the requirements.
 
 #### Movie Ticket Booking (design only, no code by choice)
 - **Requirements:** multi-city; city → movies → theaters/shows for 7 days (sorted by name, no geo); seat map per show; hold 1–10 seats of one show for 10 min; price per show per seat type (Regular/Premium/Recliner); pay card/wallet; cancel confirmed booking ≥2h before (>24h full, 2–24h 50%). Non-functional: one seat → one user, one booking → one charge, holds expire, extensible payment/pricing/refund.
