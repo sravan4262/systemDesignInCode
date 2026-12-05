@@ -21,8 +21,8 @@ HLDs go in case order. Days 1–2 also had revision (done).
 |---|---|---|---|---|---|---|
 | 1 | Wed 12-02 | M1 (25), M2 (50) | 10 questions | — | — | URL shortener (case 1) |
 | 2 | Thu 12-03 | M5 (45) | 10 questions | **Parking Lot** | — | WhatsApp (case 2) |
-| 3 | Fri 12-04 | — | — | **Movie Ticket Booking** | — | Twitter / news feed (case 3) |
-| 4 | Sat 12-05 | — | — | **Notification Service** | — | YouTube / Netflix (case 4) |
+| 3 | Fri 12-04 | — | — | **Movie Ticket Booking** | — | (Twitter moved to day 4) |
+| 4 | Sat 12-05 (holiday) | — | — | **Notification Service** | — | Twitter / news feed (case 3) + YouTube / Netflix (case 4) |
 | 5 | Sun 12-06 | — | — | **Expense Sharing** | — | Uber (case 5) |
 | 6 | Mon 12-07 | — | — | **ATM** | — | Ticketmaster (case 6) |
 | 7 | Tue 12-08 | — | — | **Hotel Room Booking** | — | Payment system (case 7) |
@@ -134,7 +134,7 @@ I start these once the revision days are finished, in this order:
 |---|---|---|---|---|
 | 1 | M1: 8 · M2: not answered | — | URL shortener: 7 (trade-offs only; design self-practiced) | regions: 6.5, redo data loss vs. failed write, sync replication |
 | 2 | M5: 6.5 | Parking Lot: 7 | WhatsApp: self-assessed as good, not scored | DbContext in singletons/parallel; EF concurrent edits |
-| 3 | | | | |
+| 3 | — | Movie Ticket: 6 | Twitter moved to day 4 | check + act in one lock; caller's payment key |
 | 4 | | | | |
 | 5 | | | | |
 | 6 | | | | |
