@@ -135,8 +135,8 @@ I start these once the revision days are finished, in this order:
 | 1 | M1: 8 · M2: not answered | — | URL shortener: 7 (trade-offs only; design self-practiced) | regions: 6.5, redo data loss vs. failed write, sync replication |
 | 2 | M5: 6.5 | Parking Lot: 7 | WhatsApp: self-assessed as good, not scored | DbContext in singletons/parallel; EF concurrent edits |
 | 3 | — | Movie Ticket: 6 | Twitter moved to day 4 | check + act in one lock; caller's payment key |
-| 4 | | | | |
-| 5 | | | | |
+| 4 | — | Notification Service: (pending) | Twitter: 7 · YouTube: 7 | API: user from token, client never sends counters/amounts; feed holds IDs only |
+| 5 | — | Expense Sharing: (pending) | Uber: 7.5 (stadium pickup open) | Redis hash tag per split region; push needs an active sender, not a cache |
 | 6 | | | | |
 | 7 | | | | |
 | 8 | | | | |
