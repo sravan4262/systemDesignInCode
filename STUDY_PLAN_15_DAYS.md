@@ -23,7 +23,7 @@ HLDs go in case order. Days 1–2 also had revision (done).
 | 2 | Thu 12-03 | M5 (45) | 10 questions | **Parking Lot** | — | WhatsApp (case 2) |
 | 3 | Fri 12-04 | — | — | **Movie Ticket Booking** | — | (Twitter moved to day 4) |
 | 4 | Sat 12-05 (holiday) | — | — | **Notification Service** | — | Twitter / news feed (case 3) + YouTube / Netflix (case 4) |
-| 5 | Sun 12-06 | — | — | **Expense Sharing** | — | Uber (case 5) |
+| 5 | Sun 12-06 | — | — | ~~Expense Sharing~~ (on hold, learner 2026-12-07) | — | Uber (case 5) |
 | 6 | Mon 12-07 | — | — | **ATM** | — | Ticketmaster (case 6) |
 | 7 | Tue 12-08 | — | — | **Hotel Room Booking** | — | Payment system (case 7) |
 | 8 | Wed 12-09 | — | — | — | A1 agents code: support loop + workflow | Notification system (case 8) |
@@ -67,7 +67,7 @@ The agent from my resume (ST6 / I7 in `009-ai.md`), rebuilt with **made-up sampl
 - [ ] **M3**, one problem per session:
   - [x] Parking Lot (day 2): `ParkingLotDesign.cs`; allocation race, double exit
   - [ ] Movie Ticket (day 3): ShowSeat, atomic hold (Ticketmaster HLD is day 6)
-  - [ ] Expense Sharing (day 5): split strategies, pair balances, rounding
+  - [ ] ~~Expense Sharing (day 5)~~: on hold for this plan (learner, 2026-12-07)
   - [ ] ATM (day 6): State pattern (revisit from M2, with its quick check), authorize → dispense → confirm; finish the skipped services
   - [ ] Hotel Booking (day 7): RoomInventory per night, all nights or none
   - [ ] Notification Service (day 4): only clarified so far; finish the design; compare with the notification HLD (day 8)
@@ -136,7 +136,7 @@ I start these once the revision days are finished, in this order:
 | 2 | M5: 6.5 | Parking Lot: 7 | WhatsApp: self-assessed as good, not scored | DbContext in singletons/parallel; EF concurrent edits |
 | 3 | — | Movie Ticket: 6 | Twitter moved to day 4 | check + act in one lock; caller's payment key |
 | 4 | — | Notification Service: 6.5 (batch fan-out, per-delivery dedup key, outbox; batch handler flow not written) | Twitter: 7 · YouTube: 7 | API: user from token, client never sends counters/amounts; feed holds IDs only |
-| 5 | — | Expense Sharing: (pending) | Uber: 7.5 (stadium pickup open) | Redis hash tag per split region; push needs an active sender, not a cache |
+| 5 | — | Expense Sharing: on hold | Uber: 7.5 (stadium pickup open) | Redis hash tag per split region; push needs an active sender, not a cache |
 | 6 | | | | |
 | 7 | | | | |
 | 8 | | | | |
