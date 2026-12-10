@@ -138,7 +138,7 @@ I start these once the revision days are finished, in this order:
 | 4 | — | Notification Service: 6.5 (batch fan-out, per-delivery dedup key, outbox; batch handler flow not written) | Twitter: 7 · YouTube: 7 | API: user from token, client never sends counters/amounts; feed holds IDs only |
 | 5 | — | Expense Sharing: on hold | Uber: 7.5 (stadium pickup open) | Redis hash tag per split region; push needs an active sender, not a cache |
 | 6 | — | ATM: 6.5 | Ticketmaster: 7 (waiting room, outbox payment; multi-seat atomic op + late payment open) | hold → dispense → confirm, reverse on jam; Guid from the caller; machine picks the notes |
-| 7 | — | Hotel Booking: 6 (reserve marks without checking; no dates in search) | Payment system: (pending) | check + act in one lock; caller key; server computes amount; seen key → return saved result |
+| 7 | — | Hotel Booking: 6 (reserve marks without checking; no dates in search) | Payment system: 6.5 (key to provider, InProgress first, async payout; unknown/timeout, outbox, ledger, batch payout open) | check + act in one lock; caller key; server computes amount; seen key → return saved result |
 | 8 | | | | |
 | 9 | | | | |
 | 10 | | | | |
