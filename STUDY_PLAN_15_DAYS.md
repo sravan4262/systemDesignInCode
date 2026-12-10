@@ -68,7 +68,7 @@ The agent from my resume (ST6 / I7 in `009-ai.md`), rebuilt with **made-up sampl
   - [x] Parking Lot (day 2): `ParkingLotDesign.cs`; allocation race, double exit
   - [ ] Movie Ticket (day 3): ShowSeat, atomic hold (Ticketmaster HLD is day 6)
   - [ ] ~~Expense Sharing (day 5)~~: on hold for this plan (learner, 2026-12-07)
-  - [ ] ATM (day 6): State pattern (revisit from M2, with its quick check), authorize → dispense → confirm; finish the skipped services
+  - [x] ATM (day 6, 6.5/10): State pattern (revisit from M2, with its quick check), authorize → dispense → confirm; finish the skipped services
   - [ ] Hotel Booking (day 7): RoomInventory per night, all nights or none
   - [ ] Notification Service (day 4): only clarified so far; finish the design; compare with the notification HLD (day 8)
 - **M4** concurrency: not in this plan (learned in other sessions)
@@ -137,7 +137,7 @@ I start these once the revision days are finished, in this order:
 | 3 | — | Movie Ticket: 6 | Twitter moved to day 4 | check + act in one lock; caller's payment key |
 | 4 | — | Notification Service: 6.5 (batch fan-out, per-delivery dedup key, outbox; batch handler flow not written) | Twitter: 7 · YouTube: 7 | API: user from token, client never sends counters/amounts; feed holds IDs only |
 | 5 | — | Expense Sharing: on hold | Uber: 7.5 (stadium pickup open) | Redis hash tag per split region; push needs an active sender, not a cache |
-| 6 | | | | |
+| 6 | — | ATM: 6.5 | Ticketmaster: (pending) | hold → dispense → confirm, reverse on jam; Guid from the caller; machine picks the notes |
 | 7 | | | | |
 | 8 | | | | |
 | 9 | | | | |
