@@ -69,7 +69,7 @@ The agent from my resume (ST6 / I7 in `009-ai.md`), rebuilt with **made-up sampl
   - [ ] Movie Ticket (day 3): ShowSeat, atomic hold (Ticketmaster HLD is day 6)
   - [ ] ~~Expense Sharing (day 5)~~: on hold for this plan (learner, 2026-12-07)
   - [x] ATM (day 6, 6.5/10): State pattern (revisit from M2, with its quick check), authorize → dispense → confirm; finish the skipped services
-  - [ ] Hotel Booking (day 7): RoomInventory per night, all nights or none
+  - [x] Hotel Booking (day 7, 6/10): RoomInventory per night, all nights or none
   - [ ] Notification Service (day 4): only clarified so far; finish the design; compare with the notification HLD (day 8)
 - **M4** concurrency: not in this plan (learned in other sessions)
 - [x] **M5** (day 2): README; `M05.Api`, `M05.Runtime`. The 6 hot topics, then a first pass on GC, ValueTask, Options, EF tracking
@@ -138,7 +138,7 @@ I start these once the revision days are finished, in this order:
 | 4 | — | Notification Service: 6.5 (batch fan-out, per-delivery dedup key, outbox; batch handler flow not written) | Twitter: 7 · YouTube: 7 | API: user from token, client never sends counters/amounts; feed holds IDs only |
 | 5 | — | Expense Sharing: on hold | Uber: 7.5 (stadium pickup open) | Redis hash tag per split region; push needs an active sender, not a cache |
 | 6 | — | ATM: 6.5 | Ticketmaster: (pending) | hold → dispense → confirm, reverse on jam; Guid from the caller; machine picks the notes |
-| 7 | | | | |
+| 7 | — | Hotel Booking: 6 (reserve marks without checking; no dates in search) | Payment system: (pending) | check + act in one lock; caller key; server computes amount; seen key → return saved result |
 | 8 | | | | |
 | 9 | | | | |
 | 10 | | | | |
