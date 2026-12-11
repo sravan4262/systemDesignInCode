@@ -486,3 +486,7 @@ $RECYCLE.BIN/
 .env
 *.env
 appsettings.*.local.json
+
+# Generated audio (Phase 5 listening)
+*.m4b
+.venv/
