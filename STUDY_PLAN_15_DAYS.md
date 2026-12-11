@@ -1,7 +1,11 @@
 # Study plan: 15 days of practice, then 5 days of revision (2026-12-02 → 2026-12-21)
 
 **Changed 2026-12-04 (learner):** revision moved after day 15 and cut to 5 days; a walkthrough of the agents code and building the vulnerability-triage agent added to days 8–15. Concurrency (M4) removed from this plan: learned in other sessions.
-- **Days 1–15 (Dec 2–16):** practice. Days 1–2 also had revision. From day 3: LLD (35 min, days 2–7) → **AI block (60 min, days 8–15)** → HLD (55 min) → wrap up (10 min). About 1.5–3 hours.
+
+**Changed 2026-12-11 (learner):** the AI block is now days 8–12 walking through all three Phase 4 projects (`Phase4.Agents`, `Phase4.Rag`, `Phase4.ProductionAi`), one group of controllers a day, then day 13 as a buffer and days 14–15 for the vulnerability-triage agent (cut from 5 days to 2). Revision (days 16–19) covers Phases 1–3 concepts only; Phase 4 is covered by the walkthrough.
+
+**Changed 2026-12-11 (learner, later):** day 8 is a rest day. The Notification system and Top-K HLDs are merged into day 9. The AI buffer is removed, so the walkthrough is now days 9–13 and the vulnerability-triage agent stays on days 14–15.
+- **Days 1–15 (Dec 2–16):** practice. Days 1–2 also had revision. From day 3: LLD (35 min, days 2–7) → **AI block (60 min, days 9–15)** → HLD (55 min) → wrap up (10 min). About 1.5–3 hours.
 - **Days 16–20 (Dec 17–21):** revision. Claude lists the day's topics, the learner picks detailed or high level for each, then one checkpoint (10 questions, 20 min). About 2–3 hours; can go over when a day needs it.
 
 After this plan (learner, 2026-12-10): behavioral questions (Phase 5) first, then Phase 6 (AI coding), then Phase 7 (mocks) at the very end; see "After day 20" below.
@@ -10,7 +14,7 @@ After this plan (learner, 2026-12-10): behavioral questions (Phase 5) first, the
 - **1. Revision:** first Claude lists the day's topics (by module); the learner picks, per topic, **detailed** or **high level**; then go through them one topic at a time, using each README and its files.
 - **2. Checkpoint (20 min):** one round after all the day's modules are revised. 10 short questions, notes closed, mixed across those modules ("done when" + open questions in PROGRESS.md + CP2 weak list). Graded /10 per module on overall reasoning, like a human interviewer, not on small details; fix the README for anything wrong. Under 6/10 = a 5-minute retry the next day.
 - **3. LLD (35 min):** problem statement only → clarify → requirements → entities → service signatures → main flow and concurrency. Then compare with the M3 README. Design only.
-- **AI block (60 min):** walk through `Phase4.Agents` (read the code, explain each piece back, 2–3 questions), then build the vulnerability-triage agent (below).
+- **AI block (60 min):** walk through the Phase 4 code one controller group at a time: each endpoint, then the classes behind it (read the code, explain each piece back, 2–3 questions). Then build the vulnerability-triage agent (below).
 - **4. HLD (45 min design + 10 min review):** prompt only, you drive: FRs → NFRs → short capacity table → API → high-level design → deep dives → failures. Redo = from memory, then compare with the saved doc and diagram. New = save in `m20-hld-cases-2/designs/`.
 
 ## Schedule
@@ -26,14 +30,14 @@ HLDs go in case order. Days 1–2 also had revision (done).
 | 5 | Sun 12-06 | — | — | ~~Expense Sharing~~ (on hold, learner 2026-12-07) | — | Uber (case 5) |
 | 6 | Mon 12-07 | — | — | **ATM** | — | Ticketmaster (case 6) |
 | 7 | Tue 12-08 | — | — | **Hotel Room Booking** | — | Payment system (case 7) |
-| 8 | Wed 12-09 | — | — | — | A1 agents code: support loop + workflow | Notification system (case 8) |
-| 9 | Thu 12-10 | — | — | — | A2 agents code: multi-agent + memory | Top-K / ad clicks (case 9, new) |
-| 10 | Fri 12-11 | — | — | — | A3 agents code: traces, eval, MCP | Dropbox (case 10, new) |
-| 11 | Sat 12-12 | — | — | — | V1 vuln agent: design | Google Docs (case 11) |
-| 12 | Sun 12-13 | — | — | — | V2 vuln agent: tagged path + Jira | AI chat over company docs (case 12) |
-| 13 | Mon 12-14 | — | — | — | V3 vuln agent: AI for untagged + review queue | Tenant rollouts (new, M19 S8–S9) |
-| 14 | Tue 12-15 | — | — | — | V4 vuln agent: daily run, traces, failures | Job scheduler (M20) |
-| 15 | Wed 12-16 | — | — | — | V5 vuln agent: eval + security | Hybrid router (M25) |
+| 8 | Wed 12-09 | — | — | — | **Rest day** | **Rest day** |
+| 9 | Thu 12-10 | — | — | — | A1 Agents: Support + Tickets (agent vs. workflow) | Notification system (case 8) + Top-K / ad clicks (case 9, new) |
+| 10 | Fri 12-11 | — | — | — | A2 Agents: MultiAgent + Case + Memory | Dropbox (case 10, new) |
+| 11 | Sat 12-12 | — | — | — | A3 Agents: Traces + Evals + MCP | Google Docs (case 11) |
+| 12 | Sun 12-13 | — | — | — | R1 Rag: Documents + Ask | AI chat over company docs (case 12) |
+| 13 | Mon 12-14 | — | — | — | P1 ProductionAi: Guardrails + Security + Cost | Tenant rollouts (new, M19 S8–S9) |
+| 14 | Tue 12-15 | — | — | — | V1 vuln agent: design + tagged path + Jira | Job scheduler (M20) |
+| 15 | Wed 12-16 | — | — | — | V2 vuln agent: untagged AI path + daily run | Hybrid router (M25) |
 
 ### Days 16–20: revision
 **2–3 hours a day**, going over when a day needs it. Each day starts with the topic list; you choose detailed or high level per topic (pick high level where you're already strong).
@@ -42,23 +46,24 @@ HLDs go in case order. Days 1–2 also had revision (done).
 |---|---|---|---|
 | 16 | Thu 12-17 | M6, M7, M8, M9, M10 | 10 questions |
 | 17 | Fri 12-18 | M11, M12, M13, M14, M15 | 10 questions |
-| 18 | Sat 12-19 | M16, M17, M18, M19 patterns, M20 | 10 questions |
-| 19 | Sun 12-20 | M21, M22 + `Phase4.Rag`, M23, M25 + `Phase4.ProductionAi` (M24 is covered by A1–A3) | 10 questions |
+| 18 | Sat 12-19 | M16, M17, M18 | 10 questions |
+| 19 | Sun 12-20 | M19 patterns, M20, M21 (Phase 4 is covered by the days 9–13 walkthrough) | 10 questions |
 | 20 | Mon 12-21 | Phase 5: `behavioral.md` 001–018 | 10 questions |
 
-## AI agents (days 8–15)
-### Walkthrough of `Phase4.Agents` (days 8–10)
-- [ ] **A1 (day 8):** `Support/` (agent loop, tools, approval gate, refund policy) and `Workflow/`; agent vs. workflow
-- [ ] **A2 (day 9):** `MultiAgent/` (orchestrator, workers, case tools) and `Memory/` (context builder, stores)
-- [ ] **A3 (day 10):** `Traces/`, `Evals/` (golden cases, trials, gate), `Mcp/`; the unanswered build 2 quick checks
+## AI block (days 9–15)
+### Walkthrough of the Phase 4 code, one controller group a day (days 9–13)
+For each endpoint: the controller, then the classes behind it. Explain each piece back, then 2–3 questions.
+- [ ] **A1 (day 9) `Phase4.Agents`, single agent vs. workflow (M24):** `SupportController` → `Support/` (AgentLoop, SupportTools, ApprovalGate, RefundPolicy) + `Domain/OrderStore`; `TicketsController` → `Workflow/TicketWorkflow`; `Program.cs` wiring. When an agent, when a workflow
+- [ ] **A2 (day 10) `Phase4.Agents`, multi-agent + memory (M24):** `MultiAgentSupportController` and `CaseAgentController` → `MultiAgent/` (Orchestrator, Workers, CaseTools, PolicyTools) + `Domain/CaseStore`; `MemorySupportController` → `Memory/` (ContextBuilder, ConversationStore, MemoryStore, MemoryTools)
+- [ ] **A3 (day 11) `Phase4.Agents`, traces, evals, MCP (M24):** `TracesController` → `Traces/` (AgentTrace, AgentTraceStore); `EvalsController` → `Evals/` (GoldenCases, EvalRunner, InMemoryOrderStore); `McpClientController` + `Mcp/McpOrderTools`; the unanswered build 2 quick checks
+- [ ] **R1 (day 12) `Phase4.Rag` (M22–M23):** `DocumentsController` → `Ingestion/` (Chunker, ChunkStore, EmbeddingVersions, EmbeddingBackfill); `AskController` → `Query/` (HybridSearch, Reranker, PromptBuilder, CitationChecker, RagTrace, TraceStore); M22 retry Q1–Q3; TTFT vs. total time, precision/recall
+- [ ] **P1 (day 13) `Phase4.ProductionAi` (M25):** `GuardrailsController` → `Guardrails/` (GuardrailPipeline, Moderation, PiiRedaction, GuardResult); `SecurityController` → `Security/` (ExfiltrationGuard, SecurityTools, SecurityData); `CostController` → `CostLatency/` (ModelRouter, SemanticCache, Embedders); `guardrails-checklist`, `security-checklist`
 
-### Build: vulnerability-triage agent (days 11–15)
+### Build: vulnerability-triage agent (days 14–15)
 The agent from my resume (ST6 / I7 in `behavioral.md` section 009), rebuilt with **made-up sample data**, no real employer data. New project `modules/phase-4-ai/src/Phase4.VulnTriage`: code only, simple, with test cases discussed after each piece.
-- [ ] **V1 Design (day 11):** requirements; why it's mostly a workflow with one AI step; data model (vulnerabilities, resources, tags, team mappings, tickets, review queue); the daily flow
-- [ ] **V2 Tagged path + Jira (day 12):** vulnerabilities past their due date → tag gives the team → Jira ticket through an `IJiraClient` (fake by default) → never two tickets for one vulnerability
-- [ ] **V3 Untagged path (day 13):** the model gets the resource, subscription and naming mappings → structured output (team, confidence, reason) → code rules + threshold → ticket, or the human review queue
-- [ ] **V4 Daily run + failures (day 14):** scheduled run, traces (tokens, cost, decisions), Jira down, model timeout, safe re-runs
-- [ ] **V5 Eval + security (day 15):** labelled sample → agreement rate and a pass/fail gate; prompt injection through resource names; least-privilege Jira token. Gives you real numbers for the I7 answer.
+- [ ] **V1 Design + tagged path (day 14):** requirements; why it's mostly a workflow with one AI step; data model (vulnerabilities, resources, tags, team mappings, tickets, review queue); the daily flow. Then vulnerabilities past their due date → tag gives the team → Jira ticket through an `IJiraClient` (fake by default) → never two tickets for one vulnerability
+- [ ] **V2 Untagged path + daily run (day 15):** the model gets the resource, subscription and naming mappings → structured output (team, confidence, reason) → code rules + threshold → ticket, or the human review queue. Scheduled run with traces (tokens, cost, decisions); Jira down, model timeout, safe re-runs
+- **If time is left (otherwise after day 20):** eval on a labelled sample (agreement rate, pass/fail gate), prompt injection through resource names, a least-privilege Jira token. Gives real numbers for the I7 answer.
 
 ## What to revise, by folder
 ### Phase 1
@@ -70,7 +75,7 @@ The agent from my resume (ST6 / I7 in `behavioral.md` section 009), rebuilt with
   - [ ] ~~Expense Sharing (day 5)~~: on hold for this plan (learner, 2026-12-07)
   - [x] ATM (day 6, 6.5/10): State pattern (revisit from M2, with its quick check), authorize → dispense → confirm; finish the skipped services
   - [x] Hotel Booking (day 7, 6/10): RoomInventory per night, all nights or none
-  - [ ] Notification Service (day 4): only clarified so far; finish the design; compare with the notification HLD (day 8)
+  - [ ] Notification Service (day 4): only clarified so far; finish the design; compare with the notification HLD (day 9)
 - **M4** concurrency: not in this plan (learned in other sessions)
 - [x] **M5** (day 2): README; `M05.Api`, `M05.Runtime`. The 6 hot topics, then a first pass on GC, ValueTask, Options, EF tracking
 
@@ -90,15 +95,12 @@ The agent from my resume (ST6 / I7 in `behavioral.md` section 009), rebuilt with
 - [ ] **M16** (day 18): README; `amazon-request-flow`, `capacity-per-layer-azure`, `request-path-azure`, `snapshare-sizing`
 - [ ] **M17** (day 18): `ConsistentHashing.cs`; consistency, quorums, Raft, Bloom; the 4 unanswered done-when questions
 - [ ] **M18** (day 18): contexts, aggregates, architecture styles, migrations; skipped checks
-- [ ] **M19** (day 18): patterns 1–7; its 9 saved cases are the daily HLDs
-- [ ] **M20** (day 18): the 4 done-when questions; `job-scheduler` is the day 14 HLD
+- [ ] **M19** (day 19): patterns 1–7; its 9 saved cases are the daily HLDs
+- [ ] **M20** (day 19): the 4 done-when questions; `job-scheduler` is the day 14 HLD
 - [ ] **M21** (day 19): multi-region, multi-tenancy, containers, K8s gaps, compute, delivery, trade-offs
 
 ### Phase 4
-- [ ] **M22** (day 19): README, `OrderChatController`; retry Q1–Q3; `Phase4.Rag`: Ingestion, Query, Controllers
-- [ ] **M23** (day 19): TTFT vs. total time, precision/recall
-- [ ] **M24** (walkthrough A1–A3, days 8–10): `Phase4.Agents`: Support, Workflow, MultiAgent, Memory, Domain, Traces, Evals, Mcp; unanswered build 2 checks
-- [ ] **M25** (day 19): `Phase4.ProductionAi`: Guardrails, Security, CostLatency; `guardrails-checklist`, `security-checklist`; `ai-chat-company-docs` is the day 12 HLD and `hybrid-router` the day 15 HLD
+Not revised: covered by the walkthrough on days 9–13 (A1–A3 = M24, R1 = M22–M23, P1 = M25). `ai-chat-company-docs` is the day 12 HLD and `hybrid-router` the day 15 HLD.
 
 ### Phase 5 (`modules/phase-5-behavioral-resume/behavioral.md`; numbers are its sections)
 - [ ] **001–004** (day 20): start here, growth, conflict, ownership: say each saved answer aloud; B1 under 3 min
@@ -144,7 +146,7 @@ I start these once the revision days are finished, in this order (learner, 2026-
 | 5 | — | Expense Sharing: on hold | Uber: 7.5 (stadium pickup open) | Redis hash tag per split region; push needs an active sender, not a cache |
 | 6 | — | ATM: 6.5 | Ticketmaster: 7 (waiting room, outbox payment; multi-seat atomic op + late payment open) | hold → dispense → confirm, reverse on jam; Guid from the caller; machine picks the notes |
 | 7 | — | Hotel Booking: 6 (reserve marks without checking; no dates in search) | Payment system: 6.5 (key to provider, InProgress first, async payout; unknown/timeout, outbox, ledger, batch payout open) | check + act in one lock; caller key; server computes amount; seen key → return saved result |
-| 8 | | | | |
+| 8 | rest | — | — | |
 | 9 | | | | |
 | 10 | | | | |
 | 11 | | | | |
