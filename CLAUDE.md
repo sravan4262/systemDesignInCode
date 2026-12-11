@@ -51,7 +51,7 @@ After step 7, have the learner write a short entry in the module README's **Conc
 ## Repo layout
 - `Senior_Engineer_Interview_Plan.html` is the plan (source of truth for scope). Its checkboxes are browser-only, so `PROGRESS.md` is the synced status.
 - `modules/phase-N-*/mNN-*/` has one folder per module: `README.md` (deliverable + journal), `src/`, and `designs/` for HLD write-ups.
-  - Exception: Phase 5 (`modules/phase-5-behavioral-resume/`) has no module folders; it is numbered docs `001-…`–`018-…` covering M29–M31, worked in number order (start at `001-start-here.md`). The learner's resume file is never stored in the repo.
+  - Exception: Phase 5 (`modules/phase-5-behavioral-resume/`) has no module folders; it is two docs: `behavioral.md` (sections 001–018 covering M29–M31, worked in section order, starting at 001) and `technical.md` (technical "explain X" question bank). The learner's resume file is never stored in the repo.
 - No test projects by default. Create a `tests/` folder and test project only when the learner asks for one (for a module or a phase).
 - `capstone/` holds the distributed order platform. Started in M6; its finishing module (M28) was removed by the learner on 2026-11-23, so it stays as-is.
 - `modules/phase-7-mocks/checkpoints/` holds checkpoint mock logs (CP1–CP7) and final mock scores (all checkpoints run in Phase 7, session 1).

@@ -1,0 +1,903 @@
+Behavioral interview: questions and answers
+
+Question: Your biggest mistake or failure, and what changed afterwards?
+
+Answer: During our search migration to Azure AI Search, I built the tool that migrated millions of records into the index. My mistake was in that tool: roughly a few thousand records were never migrated, and users couldn't see data they should have been seeing.
+I immediately went through the tool's logs to find which records were missing, and realized the tool had a bug where it reported the wrong numbers. One batch of records went under the radar and was never imported. It happened because of an edge case in production data. I had written test cases and done a few checks to make sure all the data was imported, but the checks relied on what the tool reported.
+Now, for any migration with a lot of data, I check the batch ranges and the keys actually imported against the source, not just the tool's count. I make sure any failure is clearly visible, so there's no silent success. I rehearse on production-like data before the real run, and I only switch users over after that check passes.
+
+
+Question: A time you were wrong and changed your mind?
+
+Answer: On the Windows VM to Kubernetes migration, I proposed moving these Windows VMs to Windows-based Kubernetes pods.
+A teammate showed me that for this particular service, it could run on Linux as well, so there was no need for Windows.
+I started reviewing that evidence: I went through the VMs to see which services were running, and found Linux alternatives for the Windows-based services.
+I went with the Linux-based approach. It was cheaper, because there was no need for new Windows-based nodes.
+Now, before I propose a migration, instead of assuming that Windows to Windows is the right call, I check the services, then check the Linux alternatives, and come up with a plan to migrate without any downtime.
+
+
+Question: Learning a new technology fast?
+
+Answer: Our team was migrating from Splunk Enterprise to Splunk Cloud. All the data had to be pushed into Splunk Cloud through its API, and this had to happen within our compliance boundary. Azure Automation is one tool that runs within the boundary and meets those requirements for pushing the data. I had about 6 weeks before Splunk Enterprise shut down, and all the compliance data had to be migrated and validated by then.
+So I needed to learn Azure Automation: how it works and how it runs within the boundary. I read through our company docs to find out how it runs within the boundary, and read the official docs. I used AI to speed up the research on how to build the automations, then confirmed what it told me against the docs.
+Then I built a small prototype and ran end-to-end tests to check that the data was being pushed into the Splunk Cloud index and was visible. I made sure it was reviewed by an SME in these areas, and I shipped on time.
+
+
+Question: How do you stay current?
+
+Answer: There are a couple of blogs I follow regularly to keep myself up to date. Along with that, I follow a few people on LinkedIn who share useful insights about tech stacks and AI models: detailed analysis of what's new, and how it's better than the previous version.
+One time, I learned about AI skills from one of those posts, and it reminded me of a similar problem I had at Citrix. So I implemented it and created an AI skill. I let it run for a few days and found it quite useful, then I shared it with the team, and it became part of the repo.
+
+
+Question: What separates senior from mid-level, and senior from staff?
+
+Answer: A mid-level developer delivers a well-defined feature. A senior takes a vaguely defined problem, refines it, delivers it, and owns it end to end. A staff engineer works across different teams, provides technical direction and sets standards.
+At UPMC, I owned 10 different microservices, and I led the search migration, which had substantial results.
+At Citrix, I led and delivered the first-of-its-kind VM migration to Kubernetes, then set the CI/CD policies and the Azure Policy-as-code standards. Along with that, I created an AI skill that is used by multiple teams, and I led the migration from Splunk to Splunk Cloud.
+
+
+Question: SwiftUI and React Native for side projects: how do you learn a new stack fast?
+
+Answer: I read some official docs, asked AI to speed up the research, and then cross-verified it. I first built a very small end-to-end prototype. Once I was comfortable, I started building screens slowly, one piece at a time.
+Once a piece was built, I connected my phone to my Mac and debugged it to see how it was performing. Since the backend was already built and serving the web app, I connected to my test instance of the backend and ran some tests.
+I took small steps: building multiple screens, adding tests, adding CI/CD pipelines, getting it deployed. Then I set up the Apple developer account and submitted the app for App Store approval. It was denied, and Apple asked for more. It was a very good learning curve. I have another app in progress, and I would definitely do it again.
+
+
+Question: Electrical engineering to software: how did you learn it?
+
+Answer: I did my master's in electrical engineering, and the part I enjoyed most was the programming: the C and MATLAB work in my courses and a project where I wrote the software side. I realised I liked building software more than hardware.
+So I taught myself C#, SQL and web development through online courses, books and small projects, about a year of evenings. My first job was at Accenture in 2017 as a full-stack .NET developer, working on SQL Server stored procedures, WCF services and WPF apps. I learned most on the job: taking real tickets, reading the existing code and asking a lot of questions in code reviews.
+Then I joined UPMC and grew there over about 8 years, from developer to owning 10 microservices and leading the search migration.
+The engineering background still helps: it taught me to think in systems, and to debug methodically instead of guessing.
+
+
+Question: Which part of the Citrix cloud / FedRAMP work was new to you, and how did you ramp up?
+
+Answer: Before Citrix I'd worked in Azure commercial at UPMC, but never inside a FedRAMP High boundary. A lot was new: no internet calls from inside the boundary, container images go to the commercial Artifactory and get replicated into the gov one, every prod change goes through change control, and vulnerabilities have SLAs.
+I ramped up by reading our internal boundary docs and the FedRAMP control docs, shadowing a teammate on deployments and on-call for my first few weeks, and asking a lot of questions before proposing any change.
+Within the first two months I understood the policy deployment process well enough to automate it (E8), and later I became one of the FedRAMP admins.
+What I learned: in a compliance environment, learn the rules first, then improve things inside them.
+
+
+Question: Learning a new technology fast (another example: Infinity Finances: a FIRE planning app)?
+
+Answer: I built Infinity Finances because I was planning toward financial independence myself, and the calculators I found assumed the same average return every year and ignored taxes.
+It's a solo project: Next.js on the front end, a Hono API and Supabase. The two things I had to learn were the finance domain and Monte Carlo simulation. Instead of assuming the market returns the same every year, the app runs 5,000 month-by-month simulations with random return sequences and shows the probability the money lasts. It also orders withdrawals across account types to minimise tax.
+I used Gemini so users can describe their situation in plain English, and it extracts structured inputs. I never trust that blindly: every extracted value is validated against the schema and shown back to the user to confirm before anything runs. To test the simulation, I checked it against cases where I know the answer, like zero volatility.
+It's live with about 100 users. What I'd do differently: ship one calculator really well first, then add the others.
+
+
+Question: Two teams that couldn't agree on a path?
+
+Answer: When we planned the search migration at UPMC, two groups wanted different things. The platform team wanted Azure AI Search because it's fully managed. Our application team wanted to stay on Solr, because it was already running in every environment and nobody on the team had used Azure AI Search.
+I was on the application side, and I'd raised the concern myself. Instead of arguing preferences, I suggested we put both options on the same list: the effort we spent keeping Solr up, about 2–3 days a month across the team on Java versions, runtimes and patching vulnerabilities in every environment, against roughly 6 weeks of learning curve and migration effort for Azure AI Search. We went through it in a one-hour meeting with both leads and about 6 engineers.
+Once the numbers were on the table, it was clear that Azure AI Search removed most of the infrastructure work, so both teams agreed. I committed fully and led the migration, which delivered sub-second search and more than a 98% latency cut.
+What I learned: when two teams disagree, get them to agree on the criteria first; then the decision mostly makes itself.
+
+
+Question: A disagreement with your TrueSpend co-founder?
+
+Answer: My co-founder and I disagreed on how much to build before launching TrueSpend. They wanted the full feature set in the first version: card recommendations, Plaid-linked spending insights and the paid tiers. I wanted a smaller MVP with just the location-based card recommendation, to get real users sooner.
+I first made sure I understood their reasoning: a thin first version might not impress users enough to come back. My point was that we didn't know which features users wanted until they used it.
+We agreed to settle it with something we could check. We listed every feature and asked 10 people in our target group which ones they'd use in the first week. Most picked the recommendation and the spending insights, so we compromised: those two in the first version, and the paid tiers after launch.
+Once we decided, I committed to it, even on the parts I'd argued against. What I learned: with a co-founder there's no manager to break a tie, so agree on how you'll decide before you argue about what to decide.
+
+
+Question: A disagreement with a peer?
+
+Answer: During the VM migration to Kubernetes, I proposed migrating these Windows VMs to Windows-based containers. A teammate suggested that for these particular VMs, we should migrate to Linux-based containers instead.
+I first made sure I understood his suggestion, and we agreed we were both trying to achieve the same goal. His suggestion was about achieving it with less cost: instead of creating separate Windows-based node pools, we could use the Linux-based pools we were already running. My suggestion was about achieving it with less downtime, fewer code changes, and not having to worry about breaking dependencies.
+I did some research, created a small prototype, deployed it to staging and ran some tests. It showed this could be done with zero downtime, without too many code changes, and definitely without breaking any dependent callers, on the Linux-based pools we already had. The prototype proved it, so I re-proposed migrating these VMs to Linux-based containers.
+We still work very closely, and I always value his opinion.
+
+
+Question: A disagreement with your manager or a more senior engineer?
+
+Answer: We were planning to migrate our search data to Azure AI Search. The team was already using Solr, but the expectation was to move to Azure AI Search, and a platform engineer was pushing for it.
+I raised my concern in the design review: the team was already using Solr, it was working well, and all the infrastructure was set up across every environment, so why move to a new tool altogether? It would be the team's first time using Azure AI Search, which meant a big learning curve and a lot of development and testing time.
+The platform engineer gave his reasons for Azure AI Search: it's a fully managed service, while Solr needs a lot of infrastructure management across multiple instances in every environment. We kept seeing issues with Solr around maintaining specific Java versions and runtimes, and being open source, it had vulnerability issues to keep patching.
+After discussing the trade-offs, I looked at the numbers and realised how much development effort it took just to keep Solr up and running. Azure AI Search was the right approach, because it removes most of that infrastructure management. Once we decided, I committed fully and led the migration, which delivered sub-second results, a more than 98% latency reduction.
+What I learned: just because a team is using a tool and it works fine doesn't mean we should stick with it. We should look at the trade-offs, how it affects the team, what the alternatives are, and what we gain by moving. This also set a standard for future migrations like this.
+
+
+Question: A difficult or non-technical stakeholder?
+
+Answer: A director set an unrealistic deadline for our Splunk migration. It was hard to meet: we were the first team moving to a new Splunk Cloud instance, so the infrastructure had to be set up first, and then the data had to be ingested. This was government compliance data, so it had to be ingested very carefully. It involved a lot of teams and millions of records across 40 different tables. Pushing data with Azure Automation was something nobody in the teams had done before, so there was a big learning curve, and given how critical the data was and the PII in it, it had to be approached carefully. Even after migrating, every team had to cross-verify that their data matched across both instances.
+So I had a discussion with the director and explained what we were dealing with: compliance data, PII, a new way to ingest data, then running tests to make sure there was no data mismatch, then each team running their tests to make sure their dashboards were up to date, then a new CI/CD process for those dashboards, and the alerts that needed to be migrated.
+After discussing the trade-offs, the director (and directors) agreed the deadline was unrealistic. I proposed a new, realistic date, and we achieved it successfully.
+
+
+Question: Critical feedback you received, and what you changed?
+
+Answer: In my half-year review, my manager told me that I sometimes get too technical when discussing things with non-technical teams.
+At first I thought I was doing it on purpose, so that I was very clear in communicating and setting expectations. Then I asked for a few examples. My manager said that during PI planning, which involves non-technical teams, I was giving too much technical information about each feature or epic, more than the other teams needed to know.
+I took it as good feedback. In the following PI planning, I only discussed scope and delivery rather than technical detail, and I've started discussing the technical details in sprint planning, design reviews, or only with the team members who will be working on it.
+
+
+Question: Negative feedback you gave to someone?
+
+Answer: While reviewing PRs, I gave negative feedback to a mid-level engineer who had joined recently. They implemented a feature and raised a PR for review, but it didn't follow the coding standards the team follows, it was missing test cases, and it didn't include test plans in the work item for the QA team.
+I pointed these things out in the PR, then had a discussion with them. I pointed them to the docs we follow, how we frame test cases, and how to follow our ephemeral test plan process, and I pointed out a few mistakes and how they could be done more effectively.
+They acknowledged it, we discussed it, and they worked on all of these things. Going forward, I didn't see any of these issues in their PRs.
+
+
+Question: Working with someone whose style was very different from yours?
+
+Answer: I'm someone who likes documenting things: creating ADRs for architecture decisions and approaches, so we can always refer back to them in future work.
+During the VM migration, I was following each step carefully: documenting everything, creating ADRs and sharing them for review and approval. I like my work to be reviewed by others, and only once it's approved do I move forward with the actual implementation.
+A particular platform engineer liked to get things done faster: no need for a POC, just complete the delivery as soon as possible. I, on the other hand, like to create a POC and a working solution, document it, write an ADR, get it reviewed, write test plans and test cases, get a working prototype in staging, and create a delivery plan and a rollback plan.
+I had a discussion with this platform engineer and explained each step: how it would benefit me, the team, and others who might work on this project or implement something similar. Meeting the deadline is important, and so is following a good, established process.
+They agreed, and I continued with my process. It has been useful for people new to this project, or creating something similar.
+
+
+Question: The largest-scope project you drove end to end?
+
+Answer: The problem was to reduce operational and maintenance cost. There were a few Windows VMs inside the FedRAMP boundary used for all outgoing mail from within the boundary: all outbound email has to go through an SMTP service, not through public SMTP servers, hence the Windows VMs. The ask was to move these SMTP Windows VMs to AKS containers. This was the first migration like this, so there was no reference for me to check on how to approach it. Since it was being done to reduce cost, the final result had to reflect that, and the migration itself had to be done at negligible cost.
+First I looked into the Windows VMs and the services running on them, to set the scope of the migration: which services were running, checking the logs and identifying the dependencies, so it could be done with near-zero downtime and no users impacted. I found these VMs were used only as SMTP servers, in staging, test and prod.
+They had to move to AKS on Linux-based containers, and since no other services needed migrating, I only had to research Linux images for SMTP. There were a few candidates; I looked at how they differ and picked the one closest to the Windows VM. We needed email transfer, logs, FIPS and FedRAMP compliance, zero vulnerabilities and a retry mechanism. Postfix was the best candidate. I drafted a document on how the current process works and how the migration would work, set up ADRs, got them reviewed and created a POC.
+For the POC, I built the Postfix container image and pushed it to Artifactory. In FedRAMP no internet calls can be made, so the image is pushed to the commercial Artifactory and then replicated into the gov Artifactory. I created pipelines to pull the image from the gov Artifactory and deploy it to staging. The container deployed successfully, and I ran tests: emails being sent, the service up and running, logs being written and retained.
+Then the tricky part: making sure emails kept working without any change in the callers. I looked at all the dependent callers and found they use the SMTP domain name, so I only needed to point that domain name to the AKS cluster. Once the POC worked, I updated the deployment to build a prod-like image, deployed it to AKS with load balancing across multiple SMTP containers, and updated the DNS to point to the AKS cluster's load balancer IP. I triggered an email through the domain name: it reached the cluster, went to one of the containers, the email was sent, logs were retained in Splunk, and it was delivered. Along the way I learned a lot about networking.
+Then the rollback plan, in case the containers go down: I set up alerts for when all containers are down, and the step is to immediately change the DNS back to the VM load balancer IP. I tested it: I brought the containers down and triggered an email, which failed and was logged; I changed the DNS and triggered another one through the VM load balancer, which worked. Then I treated it like an incident, fixed the container issue and retried, and that worked too. So I had a tested rollback plan.
+After that I deployed to prod, changed the DNS, and monitored for 2 weeks. Once everything worked as expected, I brought the VMs down across the 3 environments and retired them: around $25,000 in realistic savings on the Azure subscription.
+
+
+Question: Tell me about: Cleanup jobs for orphaned Azure images?
+
+Answer: At Citrix, I noticed in our monthly Azure cost review that managed images were costing about $2.1K a month. Our build pipelines created a new managed image and a new Compute Gallery version on every build, but nothing ever deleted the old ones, so they had been piling up for about two years.
+It wasn't assigned to me; I picked it up. The hard part was making deletion safe. I defined "orphaned" as: not used by any VM or scale set, not one of the latest 5 versions, and older than 30 days. I wrote scheduled TeamCity jobs for it, and first ran them in dry-run mode for two weeks, so they only logged what they would delete. I reviewed that list with the team and the image owners, and only then turned on deletion.
+Managed-image cost went from about $2.1K to $62 a month, a 97% cut, about $24K a year; with the old gallery versions, about $10K a year more, it's about $34K a year combined. Because it runs on a schedule, the waste can't grow back.
+What I'd do differently: tag images with an owner and an expiry at build time, so the job doesn't have to infer what's safe to delete.
+
+
+Question: Tell me about: FedRAMP asset inventory: a ~14K-resource script, then a RegScale POC?
+
+Answer: For FedRAMP, we have to keep an accurate inventory of every asset in the boundary. Before this, someone exported it into spreadsheets by hand once a month, which took about 2 days and was often out of date.
+I wrote a Python script that inventories about 14K Azure resources through the Azure APIs and produces the inventory for compliance reporting. It runs daily with Windows Task Scheduler on a VM inside the boundary, because that was the approved way to run it there at the time, and a full run takes about 20 minutes.
+Then the question was build or buy. RegScale is a compliance platform that could own the inventory, so I built a proof of concept with the same ~14K resources and compared the two on maintenance effort, cost, audit features and how well each maps to our controls. My recommendation was RegScale for the long term, because it maps assets to controls and keeps an audit trail we'd otherwise have to build, with my script as the data feed into it.
+Result: about 2 days of manual work a month gone, and an inventory that's at most a day old. What I'd do differently: add an alert when the script doesn't run, and move it to Azure Automation.
+
+
+Question: Tell me about: On-prem wildcard search → Azure AI Search?
+
+Answer: At UPMC, about 1,500 internal users, mostly care managers and customer-service staff, searched member records with an on-prem wildcard search over large text fields. It was slow, about 10 seconds at p95, and sometimes timed out at 30, because wildcard matches over large text can't use a normal index, so every search scans.
+After we chose Azure AI Search (D2), I led the migration with 3 other engineers. I designed the index, and I built a custom sync tool instead of using Azure Data Factory, because one search document is built from about 10 tables, and those tables change through concurrent events. ADF copies in batches, so it couldn't keep the document consistent in near real time. The tool rebuilds the document whenever one of its tables changes, and checks a version number so an older update can never overwrite a newer one. I also built the tool that loaded about 20 million existing records (that's my F1 story, where I learned to reconcile keys against the source).
+I load-tested it with Azure Load Testing at 200 requests a second, about 4 times our peak. Search became sub-second: about 150 ms at p95, from about 10 seconds, more than a 98% cut.
+What I'd do differently: build the reconciliation check into the sync from day one, not after the migration.
+
+
+Question: Tell me about: Owning 10 microservices, 25 workers and 8 databases?
+
+Answer: At UPMC I owned 10 microservices, 25 worker services and 8 databases for the care-management platform: member records, care plans, search and the integrations with claims and the member portal. Owned means I built them, deployed them, was on call for them, and planned their roadmap with the product owner, together with 2 other engineers.
+They were C# on .NET 8 and ASP.NET Core, with SQL Server, Cosmos DB and Redis, and the workers talked through NServiceBus over RabbitMQ.
+With that many moving parts, I prioritised by impact: anything users were seeing came first, then reliability work, then features. The worst things that broke were a deadlock between a message consumer and an API (ST16), and MSMQ silently dropping messages (ST17), which is why we moved to RabbitMQ with monitoring.
+We kept them at about 99.9% uptime, with about one serious incident a quarter. One improvement I made across all of them was the CI/CD pipelines: deploys went from 8–10 minutes to under 2 (ST12). What I'd do differently: shared dashboards and alerts for every service from the start, instead of adding them after incidents.
+
+
+Question: A process you simplified or automated?
+
+Answer: At UPMC, deployments took about 8–10 minutes, and parts of them were manual: someone copied the build output and restarted the app.
+I moved them to YAML pipelines in Azure DevOps: build once, run the tests, publish one artifact, and deploy that same artifact to each App Service environment. Before, every environment rebuilt the code from scratch with no package caching, which was most of the time.
+Deploys went from 8–10 minutes to under 2, and we did about 15 deploys a week, so that's around 2 hours of waiting saved every week. Because the pipelines were YAML in the repo, changes to them were reviewed in PRs like any other code.
+What I'd do differently: add deployment slots from the start, so a bad release can be swapped back in seconds.
+
+
+Question: Byte AI: why build it? How did you prioritise solo? Hardest call? What would you redo?
+
+Answer: I built Byte AI because I wanted a place for tech people to share and find posts by topic, and I wanted to build AI features end to end myself, not just call an API.
+It's solo, so every decision was mine: a .NET 9 API, a Next.js web app, a native SwiftUI iOS app, PostgreSQL on Supabase with pgvector, SignalR for chat and APNs for push.
+With no team, I prioritised by the core loop: post, find, come back. So posting, search and the feed came first; chat and push came later. Search is hybrid: self-hosted ONNX embeddings with pgvector plus Postgres full-text, merged with Reciprocal Rank Fusion, so both exact keywords and meaning work. The "For You" feed ranks posts by similarity to each user's interests. Gemini tags and scores posts and does two-layer moderation.
+The hardest call was self-hosting the embedding model instead of calling an API: more work up front, but no per-call cost, and search keeps working if a provider is down. I release with blue-green on Azure, so a bad release can be switched back.
+It's live on the App Store and the web, with about 50 daily active users. What I'd redo: talk to users earlier and spend less time on features before distribution. 50 DAU tells me the product works, but I haven't solved growth.
+
+
+Question: A missed deadline, or delivering under a tight one?
+
+Answer: Situation: the team was migrating from Splunk Enterprise to Splunk Cloud. All the data needed a new type of ingestion, with a strict, tight deadline of 5 weeks.
+Task: I needed to create a new way of ingesting data, especially the government compliance data inside the FedRAMP boundary, without letting it out onto the internet.
+Action: I created Azure Automation runbooks that run on a VM inside the boundary. They pull millions of records across 50 different tables, all government PII data. I created 10 runbooks that run on different schedules, and each runbook pushes its data in parallel. Meeting the deadline mattered because we wanted to retire Splunk Enterprise, but I had to get the dev part ready and deployed as soon as possible: it involved a lot of test cases and different teams with their own dashboards and alerts, and they needed time to validate before we sent all traffic to the new instance.
+Result: I was able to push the data and the teams validated it. We hit a few hiccups along the way, which I fixed and re-validated. We finished well within the deadline, the teams had time to spare, and we retired the old Enterprise version.
+
+
+Question: FedRAMP High and the four vulnerabilities: your part vs. the team's; how did you prioritise under SLA pressure? Root cause and fix, generically?
+
+Answer: A few of the vulnerabilities involving our team were nearing SLA, which is not FedRAMP compliant. My job was to fix these vulnerabilities, or create DRs if they couldn't be fixed.
+I started looking into them and identified that three were related and the other one wasn't. I started with the three related ones, because if I could identify the fix I could knock out three instead of one; quantification mattered. It was a vulnerability reported in one of the .NET frameworks, and a few containers were using the same version, which caused it to be reported in those three containers. I looked at the patch fixes, saw it was fixed by Microsoft and not reported in the fixed version, so I updated the version for those three containers, deployed them to staging first, waited for the vulnerability scan to run and verified the fixes worked. They did, so I deployed to prod immediately with a high-priority prod deployment ticket.
+The other one had a vendor dependency and couldn't be fixed. It's a known CVE and had had a DR for a while. First I checked: if it had a DR, why was it showing up now? I looked at the data, it was normal; I looked at the DR, it seemed normal; then I checked whether the vulnerability scan was taking the DR into account, and it was. I looked at the DR once again and realised the scan only considers DRs created within a certain past period. So I let the team know immediately, created a new DR, waited for the run, and fixed this within the SLA.
+
+
+Question: A production incident you owned; a postmortem that led to a systemic change?
+
+Answer: On a Saturday, I got paged because search at UPMC was very slow: p95 went from about 150 ms to about 15 seconds. I first checked whether it was the whole system or just search, and it was just search.
+In the search logs, I saw thousands of queries with an empty search term, zero characters. With a wildcard search, an empty term matches everything, so each of those queries scanned the whole dataset and slowed search down for everyone.
+To mitigate first, I blocked empty searches at the API, returning a validation error unless the term has at least 3 characters, and latency was back to normal within about 40 minutes of the page. Then I found where they came from: Friday's release made the UI fire a search when the page loaded, with the box still empty. On Monday I fixed the front end, and kept the API check as a guard.
+In the postmortem I suggested an alert on search latency and on empty-query volume, so we'd see it before users do. Lesson: validate inputs at the API, even when the UI "never sends" them.
+
+
+Question: The hardest bug you've debugged?
+
+Answer: At UPMC, users of the care-plan screen got intermittent save errors, and some messages were failing, about 15–20 times a day. Nobody could reproduce it.
+I pulled the SQL Server deadlock reports with the DBAs. The deadlock graph showed a message consumer and an API request deadlocking on the same rows: the consumer updated the care-plan table and then the member table, and the API updated them in the opposite order. Each held a lock the other needed, so SQL Server killed one of them.
+I made both paths touch the tables in the same order, shortened the transactions so there were no calls to other services inside them, and added a retry on deadlock error 1205 for the whole unit of work.
+Deadlocks went from 15–20 a day to zero. Lesson: read the deadlock graph instead of guessing, and don't just add a retry, because a retry hides the problem and adds load.
+
+
+Question: Tell me about: MSMQ silently dropping messages → RabbitMQ + monitoring?
+
+Answer: At UPMC, care managers reported that some member updates never showed up in downstream systems, and we found MSMQ was silently dropping messages: non-transactional queues were discarding messages that expired or failed, about 2% of them, roughly 1,500 a day. Nothing errored, so nobody knew.
+I proved it by logging a correlation id when each message was sent and when it was processed, and comparing the two counts every day. Then we moved to RabbitMQ with NServiceBus, which gives durable queues, retries and an error queue, and I added monitoring: alerts on queue depth and on anything landing in the error queue, through ServicePulse.
+To migrate without losing messages, we switched senders to RabbitMQ first, let the old MSMQ consumers drain what was left, and only then turned them off. After the move, the sent and processed counts matched, and anything that fails now lands in the error queue and alerts someone.
+Lesson: a queue that fails silently is worse than one that fails loudly.
+
+
+Question: Tech debt vs. features; a time you cut corners?
+
+Answer: At UPMC we had a tightly coupled MVC app that called about 40 WCF services. Every feature took longer than it should have: business logic sat in the controllers, there were almost no tests, and a change in one place broke other screens. But the business needed features, so a big-bang rewrite wasn't an option.
+I proposed doing it incrementally. Whenever we touched an area for a feature, we moved that endpoint from WCF to an ASP.NET Web API endpoint, and pulled the logic out of the controller into a service with tests. I agreed with the product owner to spend about 20% of each sprint on it.
+Sometimes a deadline won: for one release, I shipped the feature on the old WCF path and logged a debt ticket, and we paid it back the next sprint.
+Over about 9 months, all the WCF services were replaced without one big release, and regressions after releases dropped noticeably, from a few per release to almost none.
+
+
+Question: A production incident you owned; a postmortem that led to a systemic change (another example: On-call: queue consumer crashing on startup after a deploy)?
+
+Answer: I received an alert that one of the message-queue consumers wasn't processing: the queue was growing and users weren't seeing the data. I was on call, so I got paged and jumped into the incident call.
+I started going through the logs. I didn't see any recent failures in App Insights. Then I checked the queue to see whether these were genuine failures or transient ones: there were no messages in the dead-letter queue, just messages piling up, with no clear indication of what was going on.
+I ran the health check first and saw failures. Then I looked at the server logs and understood that the service wasn't running: it was crashing on startup. It had retried a few times and then stopped completely. The logs showed a missing config that stopped it from starting.
+I immediately checked for a recent deployment and found one. I went through the commit history to see if there was something obvious I could mitigate quickly, and found the config that had been added. I checked it against the prod variable group and saw it there, but I couldn't see the actual value because it was a secret and I didn't have permission. So we brought in a member of the responsible team, and we found the value was empty: it was the Redis connection string. We immediately added it to Key Vault and redeployed the service. Meanwhile, messages kept piling up.
+Once it was redeployed, the messages started processing, and within a few minutes all of them were processed successfully.
+I put this in the incident response. When the incident was reviewed later, I provided all the information and suggested that we don't assume a completed deployment means the service is up and running: run health checks after the deployment, monitor the service for a few minutes and check for runtime issues, and only then mark the deployment as complete. This was later added to all release requests, so these steps are completed before a deployment is marked as done.
+
+
+Question: Influencing without authority; getting a team to adopt something?
+
+Answer: I read about AI skills in a LinkedIn post, and it reminded me of a problem we had at Citrix: engineers kept spending time pulling the details of an alert or a question out of Slack threads by hand. I built an AI skill that uses the Slack API to pull a thread, summarise it, and draft the work item or incident notes from it.
+I had no authority over other teams, so I didn't push it. I built it and used it myself for a few days, to make sure it actually helped; it saved me about 20–30 minutes a day. Then I demoed it to my team on a real task, and added it to the repo with short docs, so anyone could use it with no setup.
+Once my team was using it, I showed it in our cross-team engineering sync, and now it's used by 4 teams.
+It's the same approach I used for policy-as-code: build a small proof, show real results, make it easy to adopt. What I learned: people adopt what saves them time today, not what they're told to use.
+
+
+Question: How you raise the bar / ensure code quality on a team?
+
+Answer: I raise the bar mostly by making the right way the easy way. On the VM migration, I built the Jenkins pipelines that build the container image, scan it with Trivy and fail the build on high or critical vulnerabilities, replicate it to the gov Artifactory, and deploy to staging before prod, with an approval before prod.
+I documented the decisions in ADRs, and wrote the test plans and a tested rollback plan. Those pipelines and ADRs became the template for the next two migrations on the team.
+In code reviews I hold to the team's rules: small PRs, positive and negative test cases, test plans on the work item. D6 is an example of feedback I gave a new engineer on exactly that.
+And when I notice myself leaving the same review comment again and again, I try to turn it into an automated check instead, so it doesn't depend on who reviews.
+
+
+Question: A process you simplified or automated (another example: Policy-as-code and Splunk-as-code)?
+
+Answer: I noticed a problem: applying Azure policies took a lot of manual intervention every time. The Azure policies for the gov subscriptions were stored as code, but they didn't follow a CI/CD process. To apply them inside the boundary, someone logged into one of the VMs in the boundary, pulled the repository, connected to Azure with a service account, and ran the policies. It was a very manual process, not automated.
+I suggested we automate it with pipelines. I proposed an approach, the team agreed, and I built the automation: CI/CD pipelines in Jenkins, inside the boundary, that pull the policies from the repository and apply them in Azure.
+Now when someone updates a policy, there's no manual process: they make the change and commit to the main branch, and the pipeline triggers and applies the policies. Manual intervention was removed completely, and applying a policy takes a few minutes instead of a few hours.
+
+
+Question: Citrix: mentoring and leading reviews after less than a year: how did you earn credibility quickly?
+
+Answer: One of the first projects I worked on was running those policies manually. In the first two months, I looked at the CI/CD process for FedRAMP and understood that this tedious process could also be automated. I proposed it, built a POC, then showed actual results. The team was impressed and started involving me in design decisions, let me take full ownership of projects, let me work on bigger projects, and I became one of the FedRAMP admins.
+I think completing the work given is very important, but at the same time providing impact and being proactive is what helps the team and builds their trust, which allows you to take more ownership and take on bigger projects.
+
+
+Question: Mentoring someone; a junior stuck on a bug for hours?
+
+Answer: There was a time when a junior dev was struggling to identify the root cause of a bug. They spent multiple hours trying to find it but couldn't, so they reached out to me for guidance.
+I first understood what the bug was about: a data mismatch on a particular screen. I suggested they check these places: the API request; what queries are being run against the DB; run the query in the DB and check the data. If it's an issue with the query, tweak and verify. If not, it's an issue in the code: once the SQL query returns the data to the application, check how it's being mapped, which business classes it crosses, how it's built into the response, and check whether the user has permission to view the data. Open the browser tab to see whether it's missing there, or whether it's a front-end bug, then verify the same on the front end.
+The dev tried all of these and couldn't see any issue. Then I had a discussion with them and made sure they had checked everything properly. I was puzzled, as everything seemed fine from the API.
+Then I checked the front end. The first thing I checked was the API header: the API is versioned, and this property is available in v2, not in v1. The front end was still using v1, hence it wasn't being shown. I verified what was causing it: the feature flag to call v2 was turned off in dev. We turned it on.
+So my approach is: first I check what the dev tried, then I suggest a few other things to check, and if it's still not found, that's when we debug together.
+
+
+Question: Unclear or late-changing requirements?
+
+Answer: With Byte AI there was no spec and no product manager: I had an idea, a tech-focused social app, and had to decide everything myself.
+I created clarity by writing down the one thing the app must do first, which was the loop of post, find and come back. Anything outside that loop went on a later list. I built a small end-to-end version first, used it myself and with about 15 early users, and let what they actually did decide the next feature, not my guesses.
+Then a requirement changed late: Apple rejected my first App Store submission. Because the app has user-generated content, Apple requires a way to report and block users, filter objectionable content, and accept terms of use. I read the guideline, broke what they asked for into small tasks, built reporting, blocking and the terms screen in about a week, and resubmitted, and it was approved in 3 days.
+What I learned: when nobody gives you requirements, write down your own assumptions, test the smallest version, and treat a late change like that as new information, not a setback.
+
+
+Question: Conflicting business priorities: what did you drop, and why?
+
+Answer: There was a time when different work items had conflicting priorities: one had user impact, the other had COGS impact. The user-impact one was a feature to help users with Citrix Workspace during the launch of the VDA. The COGS one was reducing the cost of operating the FedRAMP environment. Both were high priority with deadlines approaching.
+I raised it with my manager: given the two deadlines, I couldn't pick one, and realistically only one could be finished within its deadline. I said that if both needed to be met, we'd need to find someone who could take on one of them (I was comfortable with either), and check that person was comfortable meeting the deadline, or else find someone else. Or we could adjust the deadline on one of them.
+My manager scheduled a meeting with the directors. I shared why both couldn't be met, the limitations and difficulties, and the options: assign one to someone else, or re-adjust the priority. The COGS one was de-prioritised, which gave me time to work on both and complete them.
+
+
+Question: Going out of your way for a user?
+
+Answer: At UPMC, when member or patient data changed, it had to sync across the care-management system, the member portal and the claims integration. A batch job ran the steps one after another every 15 minutes, so a change took about 20 minutes to show everywhere. Care managers sometimes called members with outdated information.
+I redesigned it as an NServiceBus saga. Each change starts a saga that coordinates the steps across services, runs independent steps in parallel, and tracks the state of each step. If a step fails, it retries with backoff, and then alerts and marks the member for a re-sync. Every handler is idempotent, so a retried message is never applied twice.
+Across about 3 million member records, the sync went from about 20 minutes to under a minute. Care managers now see a change almost as soon as it's made, and calls with stale information stopped.
+What I'd do differently: add a daily reconciliation report from the start, to catch anything the saga missed.
+
+
+Question: How do you use AI tools day to day? A specific efficiency gain?
+
+Answer: I use AI every day, at work and in my personal life: explaining unfamiliar codebases, debugging complex problems, doing deep research when working on something new and unfamiliar, troubleshooting production incidents, and writing up stories, documentation, ADRs and test plans.
+One recent piece of work was the SMTP migration: with the help of AI I was able to complete it following standards, with near-zero downtime.
+I still treat it as a tool. I never auto-allow; I always review everything, and I ask the AI to write code according to our standards.
+AI performed research around which SMTP Linux processes are available. Then I described how the Windows one works and asked it to find the closest one. It laid out 2 options. I went through the official docs to verify them, then I made the final decision, picking the one closest to the Windows VM service that would serve our needs.
+I also asked AI to write up documentation and ADRs, based on the information I provided, for future reference and for any future migrations.
+As good as it is, it's also dumb in certain ways. When I ask it to write code following existing standards, it comes up with its own standards; and even when it does follow them, it creates the shells in the same standards but the insides don't follow them.
+
+
+Question: How do you verify AI output? A time AI was wrong and you caught it?
+
+Answer: I verify it in every aspect that I use AI for. If I ask it to write code, I don't auto-allow, including git commands. I verify each file and identify whether there are any bugs; only then will I commit and create a PR. I follow the same with everything I use AI for. I only see it as a tool: I make sure I always give proper instructions and proper guidance, then review it and use the output.
+One example: I asked the AI to write a new background worker following our existing standards. The outside looked right: the class names, the folder structure, the method shapes all matched. But inside, it used its own error handling and logging instead of our shared helpers.
+I caught it in my file-by-file review, before the PR. If it had shipped, that worker's errors wouldn't have had our correlation ids or fields in the logs, which is exactly what hurts during an incident.
+Since then I point it at a reference file that already follows the standard, list the rules explicitly, and ask it to check its own output against them before I review. It's equally confident when it's wrong, so its confidence tells me nothing; only my verification does.
+
+
+Question: What would you never let an AI assistant or agent do in a production codebase?
+
+Answer: I would never let it run any update statements on the DB. I would never let AI access any secrets or variables, never let it create or update any resources, never give it more than read-only access to any resources, never let it access sensitive data, and never let it auto-approve its own output.
+
+
+Question: Vulnerability-triage tool: how did you validate classifications? What happened when it was wrong? Did teams trust auto-created tickets?
+
+Answer: There was a problem: the gov compliance data sits in a DB within the boundary, and someone had to check the data and then create tickets manually for all the teams.
+I proposed creating an AI agent, as this was a good candidate because the data classification can be probabilistic. I created a C# tool that reads the data from the DB. The data already has tags that identify which team a resource belongs to; if the tags exist, there's no AI agent involvement, and the tool creates tickets for the resources whose vulnerability is past due.
+A few resources don't have tags. It's the teams' responsibility to tag them, but some aren't tagged. This is where the AI agent shines. I created mappings to identify which resources belong to which team, using the subscription and the resource naming convention. But sometimes the naming convention doesn't match, and in that case the agent's probabilistic approach can analyse and create tickets, with human approval if the confidence is low.
+Every day the agent runs on a schedule, with a system prompt saying it's an agent that classifies vulnerability data across teams and creates tickets. The tool passes in the mappings I created so it can identify which team each resource belongs to, then it creates tickets accordingly. There's a human-in-the-loop case: if it doesn't have enough confidence, the tickets are routed to people, who review them and assign them to the right teams.
+Initially teams were a little sceptical about this process, so I brought in one team at a time. Once everyone saw how accurate it was, slowly all the teams were onboarded.
+
+
+Question: Tell me about: Azure OpenAI at a health plan: natural-language queries?
+
+Answer: At UPMC, care managers had to find members using many filter fields, for example "diabetic members over 65 who missed a visit". I integrated Azure OpenAI so they could type that request in plain English.
+The model never queries the database. It turns the sentence into a structured filter, in JSON, using only our list of allowed fields and values. Our code validates that filter and runs the query with the user's normal permissions. So the model never sees member data: no PHI goes in the prompt, only the user's sentence and the schema.
+Our compliance team pushed back at first, worried about health data going to a model. I walked them through exactly what's in the prompt, showed that it's the schema and the user's sentence only, and that the Azure OpenAI resource is in our own tenant. They approved it. The generated filter is shown to the user before it runs, so they can fix it if it's wrong.
+About 300 care managers used it, and building a complex search went from a couple of minutes of clicking to a few seconds. What I'd do differently: build a test set of real requests with the expected filters from day one.
+
+
+Question: Walk me through your release process?
+
+Answer: Every prod release needs an approved release request, because of FedRAMP change control.
+The code goes PR, then main, then the pipeline builds it once, tags a release candidate, and deploys to staging, where we run the tests and the vulnerability scan. Bigger changes also get a load test in staging. Prod needs an approval. New behaviour ships behind a config flag when we want to turn it on separately from the deploy.
+Since the ST24 incident, every release request also includes post-deploy health checks and about 15 minutes of monitoring before the release is marked done. To roll back, we redeploy the previous release candidate.
+What I'd improve: make the health check an automatic gate in the pipeline instead of a manual step, and validate config at startup so a missing secret fails the deploy.
+
+
+Question: How does your team plan work (SAFe PI planning, grooming, capacity, dependencies)?
+
+Answer: We follow the PI approach with five 2-week sprints, so about one PI every quarter. Every PI, we create features/epics from the dev side for KTLO and regular maintenance, and then there are the features from the product team.
+During the PI we run grooming sessions. First we run design sessions: we design the feature and plan how to implement it. Once that's done, we take the feature and break it into individual stories in grooming sessions, and those stories are groomed with appropriate acceptance criteria, test cases and effort.
+We have a fixed amount of working capacity for a PI, so once everything is groomed and prioritised, we start taking the highest-priority items.
+
+
+Question: Code-review rules, testing expectations, on-call rotation, incident process?
+
+Answer: Code review rules: name the branch by type (feature, bug fix, hotfix). Create a PR; PR size should be limited to fewer files, smaller PRs are encouraged. Each PR needs at least 3 approvals. Code must follow standards, like naming conventions and how config is added.
+Testing: at least one positive and one negative test case for every piece of business logic, and at least 80% unit-test coverage. Test cases and test plans are added to the work item itself along with the PR, and the test plans also include any stress/load testing.
+On-call: every person goes on call twice a week, two 4-hour sessions a week, with a primary and a secondary. The same 2 people are primary/secondary for a 4-hour session. If the primary or secondary isn't available, they have to find a replacement for that time.
+Incidents: triaged by severity, updates to stakeholders, incident troubleshooting, an incident postmortem, and lessons learned.
+
+
+Question: How do you ensure code quality across a team?
+
+Answer: I try not to depend on people remembering the rules: I put the rules in the pipeline.
+At UPMC, as lead developer of a 12-person team, I set up our coding standards as an .editorconfig with Roslyn analyzers, and turned the important warnings into build errors, so naming and common mistakes never reach a reviewer. The PR pipeline builds, runs the tests and blocks the merge if coverage drops under 80%, and every PR needs 3 approvals. That frees reviewers to look at design, correctness and failure handling.
+Second, small PRs, and tests that cover behaviour: at least one positive and one negative case for every business rule, plus integration tests for the data layer. At Citrix the same idea covers security: Trivy fails the build on high or critical vulnerabilities.
+Third, I watch what happens after release: regressions and incidents are the real quality signal. When we moved the WCF services to tested Web API endpoints, regressions went from a few per release to almost none.
+What I'd do differently: turn analyzer rules on gradually. Turning everything on at once floods an old codebase with warnings, and people learn to ignore them.
+
+
+Question: What do you look for when you review a PR?
+
+Answer: I review in order of what costs the most if it's wrong. Correctness and edge cases first. Then security: input validation, authorization on the specific record, no secrets. Then failure handling: what happens on a timeout, a retry or a duplicate message. Then performance on hot paths, then readability. Style I leave to the analyzers.
+I mark which comments block the merge and which are suggestions, and I always say why, so the review teaches instead of gatekeeping. If a PR is too big to review properly, I ask for it to be split instead of skimming it.
+For example, a mid-level engineer who had just joined raised a PR with no tests, no test plan on the work item and code that didn't follow our standards (D6). I left the comments in the PR, then talked it through with them one-on-one and pointed them to our docs and test-plan process. Their next PRs didn't have those issues.
+When a deadline is fixed, I'll approve with a follow-up ticket for non-critical things, but never for correctness or security.
+
+
+Question: How do you approach testing?
+
+Answer: I shape the tests by risk. Business rules get fast unit tests, at least one positive and one negative case each. Anything that talks to a database, a queue or another service gets integration tests against the real thing: in .NET that's WebApplicationFactory for the API and Testcontainers for SQL Server or RabbitMQ. A few end-to-end tests cover only the critical user flows, because they're slow and flaky.
+Coverage is a floor, not the goal: 80% coverage with everything mocked can still miss the bug that matters.
+For example, the consumer-versus-API deadlock at UPMC (ST16) never showed up in unit tests, because it only happened when both ran at the same time against a real database. After the fix, I added an integration test that runs both paths in parallel against SQL Server. And for the search migration (ST8), performance was the requirement, so we load-tested at 200 requests a second before cutover.
+What I'd do: track flaky tests and fix or delete them. A flaky test teaches people to ignore a red build.
+
+
+Question: How do you handle tech debt vs. features?
+
+Answer: I treat tech debt like an investment: I pay down the debt that costs us the most, not the ugliest code. The signals are repeat incidents, code that slows down every feature that touches it, and patterns new code keeps copying. Stable code that nobody touches, I leave alone.
+I make the case in terms the product owner cares about: delivery time, incidents and risk. And when we take a shortcut on purpose, I log a debt ticket with when we'll pay it back.
+For example, at UPMC an MVC app calling about 40 WCF services slowed down every feature and caused regressions every release (ST18). Instead of a rewrite, we moved each endpoint to Web API when a feature touched it. I agreed about 20% of each sprint with the product owner, and we finished in about 9 months without a big-bang release. Regressions went from a few per release to almost none.
+The 20% was the budget; what we spent it on was decided by cost and risk.
+
+
+Question: How do you handle a production incident?
+
+Answer: Mitigate first, then diagnose. When I'm paged, I check the blast radius: which users, which service, since when. I look at dashboards and recent changes before digging into logs, because most incidents start with a deploy or a config change. If a rollback or a flag can stop the damage, I do that first. And I post updates to stakeholders on a fixed schedule, even when there's nothing new.
+For example (ST24), a queue consumer at UPMC stopped processing after a deploy. The app logs showed nothing and the dead-letter queue was empty, but the health check failed, and the server logs showed it crashing on startup with missing config. The deploy had added a Redis connection string whose prod value was empty. We set it in Key Vault and redeployed, and no messages were lost because the queue was durable.
+The postmortem was blameless, and the goal was to prevent that kind of failure, not only this one. My suggestion was added to every release: post-deploy health checks and about 15 minutes of monitoring before a deploy is marked done.
+What I'd add now: validate required config at startup, so the deploy itself fails instead of the service failing later.
+
+
+Question: How do you take critical feedback on your code?
+
+Answer: I keep my ego out of it: the comment is about the code, and the reviewer usually saw something I didn't. If I disagree, I ask for their reasoning first, and if we still disagree we settle it with data or the team standard, not by who's more senior.
+One piece of feedback that changed how I write code: early at UPMC, a senior reviewer pointed out that I was calling another service inside a database transaction. It worked fine in testing, but under load it would hold locks for the whole network call. Since then I keep transactions short and never make outside calls inside them, which is part of what fixed the deadlocks in ST16 later.
+Outside code it's the same habit. My manager told me I was too technical with non-technical teams (D5). I asked for examples, and changed how I run PI planning: scope and delivery there, technical detail in design reviews.
+
+
+Question: How do you decide it's ready to ship, and how do you roll back?
+
+Answer: For me, ready to ship means: tests green, a clean scan, it has run in staging, and I know exactly how I'd roll it back. The release process itself is K1.
+The rollback is planned before the deploy. For code, we redeploy the previous release candidate. For database changes I use expand–contract: add the new column first, deploy code that writes both, backfill, switch the reads, and drop the old column in a later release, so every step can be undone. New behaviour goes behind a flag, so turning it off doesn't need a deploy.
+For example, for the SMTP move from Windows VMs to Postfix on AKS (B1), callers used a domain name, so cutover was a DNS change. I tested the rollback before prod: brought the containers down, switched DNS back to the VMs and confirmed mail still went out. Then I cut over, monitored for 2 weeks, and only then retired the VMs.
+When I hold back: if the rollback isn't tested or the change can't be reversed, it doesn't go out before a weekend or a holiday.
+
+
+Question: How do you debug, including bugs that only happen in prod?
+
+Answer: Reproduce, narrow it down layer by layer, fix it, then add a test or a check so it can't come back. I change one thing at a time and write down what I've ruled out.
+For bugs that only happen in prod, I don't wait for a local repro; I make prod tell me. Correlation ids through every hop, structured logs, and comparing what went in with what came out.
+For example, at UPMC member updates were going missing with no errors (ST17). I logged a correlation id when each message was sent and when it was processed, and compared the counts every day. That proved MSMQ was silently dropping about 2%, around 1,500 messages a day.
+Another one: a junior couldn't find a data mismatch on a screen (E6). We went through the DB, the mapping, permissions, the response and then the front end, and found the front end was calling v1 of the API because the feature flag for v2 was off in dev.
+What I avoid: "add more logging and wait".
+
+
+Question: How do you approach a performance problem?
+
+Answer: Measure first, then fix the biggest thing. Before I change anything, I find where the time goes: p95 and p99, not averages, and which dependency is slow.
+In .NET I start with the cheap tools and escalate: Application Insights for dependency timings, then dotnet-counters for thread pool, GC and exception rates, then dotnet-trace for a CPU profile, and dotnet-dump for a hang or a memory leak. On the database side: the query plan, missing indexes and wait stats.
+For example (ST8), wildcard search over about 20 million records at UPMC took about 10 seconds at p95, because a wildcard match over large text can't use a normal index, so every query scanned. No index tweak fixes that, so we moved search to Azure AI Search, and p95 went to about 150 ms, confirmed by a load test at 200 requests a second.
+And sometimes the fix is the input, not the hardware: the weekend slowdown in ST15 was empty search terms, fixed with validation at the API.
+
+
+Question: What do you monitor, and how?
+
+Answer: I want to know something is wrong before users tell us. For each service I watch four things: request rate, error rate, p95 and p99 latency, and saturation. For .NET, saturation includes the thread-pool queue; for workers, queue depth and the age of the oldest message. Plus the latency of each dependency.
+Logs are structured and carry a correlation id, so I can follow one request across the API, the queue and the worker. Alerts go on symptoms users feel, not on every CPU spike, so people don't learn to ignore them.
+Every incident should leave an alert behind. After ST17, we alerted on queue depth and on anything landing in the error queue. After ST15, on search latency and empty-query volume. After ST24, a health check after every deploy.
+If logs are huge but useless, the fix is structure and tracing, not logging less.
+
+
+Question: How do you handle security in day-to-day work?
+
+Answer: I treat security as part of normal work, not another team's job. Secrets live in Key Vault, never in code or appsettings, and services use managed identities where they can. Every query is parameterised, and every endpoint checks that the user can access that specific record, not only that they're logged in. In the pipeline, dependency and container scans fail the build: at Citrix, Trivy blocks high and critical vulnerabilities.
+Working in FedRAMP High made this daily: least-privilege access, change control, and a 30-day SLA on vulnerabilities.
+For example, I fixed four vulnerabilities about a week ahead of their SLA (ST1). And I built the Azure OpenAI triage tool (ST6) that classifies about 400 vulnerabilities a week, so teams see theirs daily instead of weekly.
+When something can't be fixed quickly, I document the risk and the mitigation in place, instead of leaving it silent.
+
+
+Question: How do you document decisions?
+
+Answer: I document the why, not only the what. Decisions go in ADRs: the context, the options, what we chose and what we gave up. Changes get a runbook and a rollback plan. I keep the docs in the repo next to the code, so they get reviewed in PRs and stay current.
+For example, on the VM migration at Citrix (D7), I wrote ADRs for each decision, plus test plans and a rollback plan, and had them reviewed before implementing. They became the template for the next two migrations on the team, and new people on the project start from them.
+How I know it works: people link to the ADR instead of asking me the same question again.
+When it's overkill: a small change that's easy to undo needs a good PR description, not an ADR.
+
+
+Question: How do you approach a legacy or inherited codebase?
+
+Answer: First I learn why it is the way it is; odd code usually has a reason. I read the main flows, run it locally, look at the incident history and talk to the people who've been there longest.
+Then I add tests around the part I need to change, put a boundary around the old design so new code stops copying it, and replace it piece by piece. I don't propose a rewrite: a v2 usually takes twice as long, and the old system keeps changing underneath it.
+For example (ST18), the MVC app on about 40 WCF services at UPMC. We moved one endpoint at a time to Web API whenever a feature touched it, pulled logic out of controllers into tested services, and finished in about 9 months with no big-bang release.
+And sometimes the right call is to leave stable legacy code alone.
+
+
+Question: How do you change an API without breaking clients?
+
+Answer: First I sort the change. Additive changes, like a new optional field, are safe and go into the current version. Changing behaviour or removing something is breaking, so it goes into a new version, and both versions run side by side while clients move.
+Then deprecate before removing: announce it, track who still calls the old version from the logs, and remove it only when that traffic is zero. Clients should ignore fields they don't know. For data changes, expand–contract, same as releases.
+For example, at UPMC our APIs were versioned, with v1 and v2 side by side, and the front end moved to v2 behind a feature flag. That's also how we got the bug in E6: the v2 flag was off in dev, so a field was missing.
+Lesson: a version switch behind a flag needs the same flag state in every environment, or a check that shows which version you're on.
+
+
+Question: How do you keep dependencies and .NET current?
+
+Answer: I treat upgrades as regular maintenance, not a project. Central package management so every project uses the same versions, Dependabot raising PRs, and the container scan flagging anything vulnerable. For a major .NET upgrade, I read the breaking-changes list, upgrade one service first, and watch it in prod for a full traffic cycle before doing the rest.
+The cost of falling behind is real: at UPMC, keeping Solr's Java versions and patches current cost us about 2–3 days a month (D3), which was part of why we moved to a managed service. And at Citrix, the Trivy scan fails the build on an old base image, so we can't drift for long.
+If an upgrade breaks prod while the tests pass, it usually means the tests mocked the dependency that changed, so I add an integration test against the real one.
+
+
+Question: How do you handle competing priorities?
+
+Answer: My rule is impact, risk and deadline, and I make the trade-off visible instead of quietly trying to do everything. If two things can't both be done, I bring options to the people who own the trade-off: reassign one, move a deadline, or cut scope.
+For example (ST25), at Citrix I had a user-facing feature for the VDA launch and a FedRAMP cost reduction, both high priority with close deadlines. I told my manager early that realistically only one could make its date, and gave the options. In a meeting with the directors, the cost reduction was moved, and I delivered both.
+Day to day: production issues and incidents come first, then committed sprint work, then everything else. And when I say no, I give the reason and an alternative.
+
+
+Question: How do you handle technical disagreements?
+
+Answer: I start from the goal we share and make sure I understand their reasoning. Then I try to settle it with evidence: numbers, a prototype, or criteria we both agree on. Once we decide, I commit fully, even if it wasn't my option.
+For example (D1), on the VM migration I proposed Windows containers and a teammate suggested Linux. We agreed the goal was the same, so I built a prototype in staging. It showed Linux worked with no downtime and few code changes, so I changed my proposal.
+Another (D2/D3): Solr vs. Azure AI Search at UPMC. We put about 2–3 days a month of Solr maintenance next to about 6 weeks of migration effort, and the decision made itself.
+If evidence can't settle it, I timebox it and escalate cleanly, with both options written down.
+
+
+Question: How do you work with product managers and non-technical stakeholders?
+
+Answer: I try to get involved early, on the problem and not only the ticket. I ask what the user is trying to do and how we'll know it worked, then come back with options and the cost and risk of each, in business terms: time, money, user impact.
+With non-technical people I keep to scope, dates and risks. That came from feedback (D5): I was too technical in PI planning, so I keep the detail for design reviews now.
+For example, on the WCF modernisation (ST18) I got the product owner to agree to about 20% of each sprint by showing how much the old code slowed every feature. And at Citrix, when a director's Splunk deadline wasn't realistic (D4), I laid out the scope and the compliance risk and proposed a date, which we then met.
+When I disagree with a requirement, I say so with data and an alternative. If they still want it, I build it.
+
+
+Question: How do you mentor and grow other engineers?
+
+Answer: I mentor mostly through real work: code reviews where I explain why, pairing on hard bugs, and giving people ownership of something a bit bigger than they're used to. Before I help, I ask what they've tried, then suggest where to look, and only debug together if that's not enough. That way they learn the method, not just the answer.
+For example (E6), a junior at UPMC was stuck on a data mismatch. I gave them a path, DB, mapping, permissions, response, front end, and when that didn't find it we debugged together and found the v1/v2 flag. They used the same path on their next bugs, and about a year later they owned the releases for one of our workers end to end.
+And with the new mid-level engineer's PR (D6): feedback in the PR, then one-on-one, and their later PRs didn't have those issues.
+How I know it's working: they need me less, and they start reviewing others.
+
+
+Question: How do you handle ambiguity or unclear requirements?
+
+Answer: I write down what I know, what I don't, and what I'm assuming. Then I take the smallest step that's easy to undo to learn more: a prototype, a spike, or a conversation with a user. And I set a checkpoint to adjust based on what I learn.
+For example (C1), Byte AI had no spec at all. I shipped a small version, watched how about 50 daily users used it, and changed the feed based on that. When Apple rejected it over user-generated content, I added report, block and terms, and it was approved in 3 days.
+At work (D1), the VM migration had an open question, Windows or Linux containers, and a prototype in staging answered it in days instead of weeks of debate.
+What I avoid: scheduling more meetings instead of driving a decision.
+
+
+Question: How do you make technical decisions and trade-offs?
+
+Answer: I compare at least two real options against the constraints that matter for this case: cost, risk, effort, the team's skills, and what it does to operations later. I write it down as an ADR, including what we're giving up, and get it reviewed. Later I check whether the decision held.
+For example (D2/ST9), Solr vs. Azure AI Search at UPMC. Solr worked and the team knew it; Azure AI Search meant about 6 weeks of learning and migration. But keeping Solr up cost about 2–3 days a month, so we picked the managed service, and search went from about 10 seconds to about 150 ms at p95.
+A decision I'd make differently: I'd build the reconciliation check into the sync tool from day one (ST8), instead of adding it after we found records missing in the migration.
+
+
+Question: How do you estimate, and what do you do when a deadline slips?
+
+Answer: I break the work into pieces small enough to estimate, compare them with similar work we've done, and give a range with the assumptions written down, not a single date. Unknowns get a short spike first. And I add the time people forget: testing, reviews, change approvals and other teams.
+If it's slipping, I say so as soon as I know, with the reason and the options: cut scope, add help, or move the date. Not on the deadline day.
+For example (D4/ST23), a director set a deadline for the Splunk Cloud migration that didn't account for a new ingestion method, PII, dozens of tables, and every team validating its own data. I laid out the scope, proposed a realistic date, and we delivered in about 5 weeks.
+
+
+Question: How do you onboard new engineers, and yourself?
+
+Answer: For a new person: a written starter doc (how to run it locally, how we deploy, who owns what), a named buddy, a small real ticket in the first week that goes all the way to prod, and check-ins at weeks 1, 2 and 4. Each new person fixes whatever was out of date in the doc, so it stays current.
+For myself: at Citrix I read the docs and ADRs, shadowed on-call, asked a lot of questions, and looked for one small, useful win. In my first two months I automated the manual Azure Policy deployments (ST7/ST5), which built trust fast and got me into design decisions.
+And onboarding gaps show up in reviews: the new engineer's PR in D6 showed our onboarding didn't explain test plans, so I added that to the starter doc.
+
+
+Question: How do you work across teams and manage dependencies?
+
+Answer: Most of my work depends on other teams: platform, security, DBAs. I find out early who owns what, agree what I need from them and by when, and write it down. And I make their part easy: a clear ask, the context, and a ready PR or script when I can.
+For example (ST23), the Splunk Cloud migration touched every team that sent data, and each had to check its own data and dashboards. I gave them a checklist and a timeline and tracked it to the end. And for the deadlocks (ST16), I worked through the deadlock reports with the DBAs.
+If a dependency slips, I raise it with both leads, with the impact, not only the new date.
+
+
+Question: How do you know your work succeeded?
+
+Answer: I decide what success looks like before I build: a metric, a baseline and a target. Then I check it after launch, and again a few weeks later.
+For example: search p95 from about 10 seconds to about 150 ms. Deadlocks from 15–20 a day to zero. Policy updates from about 60 minutes to under 10. About $20K and $34K a year in cloud savings. Vulnerability triage from weekly and manual to daily, with about 95% agreement with the security team.
+And if the number doesn't move, that's useful too: it means I picked the wrong fix.
+
+
+Question: How do you handle scope creep?
+
+Answer: I agree on scope early and write it down as acceptance criteria. When something new comes in, I don't refuse it and I don't quietly absorb it: I say what it costs, and the product owner decides whether it goes in this release, swaps with something else, or waits.
+
+
+Question: How do you work remotely or async?
+
+Answer: I write things down by default: design docs, clear PR descriptions, and decisions recorded in the ticket, so nobody waits for a meeting. Status stays visible on the board. And when a thread goes back and forth more than twice, I move it to a short call and write up the outcome.
+
+
+Question: Tell me about yourself / walk me through your resume?
+
+Answer: I'm a senior engineer with about 9 years in .NET and Azure, and lately a lot of generative AI.
+Right now I'm at Citrix on the FedRAMP High cloud platform. I fixed four vulnerabilities ahead of SLA, cut cloud costs by moving Windows VMs to Kubernetes and cleaning up orphaned images, about $20K and $34K a year, automated our policy deployments, and built an Azure OpenAI tool that triages vulnerabilities daily instead of weekly.
+Before that I spent about 8 years at UPMC Health Plan, where I grew to owning 10 microservices, 25 workers and 8 databases, and led our search migration to Azure AI Search, which cut latency by more than 98%. I started at Accenture in 2017, after a master's in electrical engineering.
+Outside work I build AI products end to end: Byte AI is live on the App Store with hybrid search and a personalised feed, and I'm co-founding TrueSpend.
+Now I'm looking for a senior backend and AI engineering role where I own a system end to end, and that's why this role caught my eye.
+
+
+Question: Why this company? Why this role?
+
+Answer: What draws me to [company] is [one specific thing: their product, a recent launch, an engineering blog post I read].
+The role is [backend / AI on team X], and that's what I've been doing: distributed .NET services at UPMC, Azure OpenAI tools at Citrix, and hybrid search in Byte AI.
+And I want to work on AI in production, closer to the product and at a bigger scale, which this role offers.
+
+
+Question: Why are you leaving / why now?
+
+Answer: I've learned a lot at Citrix: FedRAMP High, cost work, and shipping an AI tool to production.
+Most of my work there is compliance and platform work, and the part I enjoyed most was building the AI triage tool. I want to build product backends and AI features that users touch directly, full time.
+I'm not running from anything; I'm looking for a role where AI and backend engineering are the core of the job, not a side project.
+
+
+Question: What are you looking for next? Where in 3–5 years?
+
+Answer: Next, a senior role where I own a system end to end, with AI as part of the product.
+In 3–5 years, a staff engineer: setting technical direction across teams, the way I started to at Citrix with policy-as-code and the AI skill other teams now use.
+
+
+Question: How do you balance a full-time job with three side products? Are you going full-time on TrueSpend?
+
+Answer: The side projects are on my own time, evenings and weekends, on my own equipment, and separate from work.
+They make me better at my day job: Byte AI is where I learned hybrid search and SwiftUI, and that carried into my AI work at Citrix.
+I keep the load small: Byte AI is live and mostly in maintenance, Infinity Finances is live, and TrueSpend is in development with a co-founder.
+I'm not going full-time on TrueSpend; it's a side project, and my focus is this role.
+
+
+Question: Strengths, and a real weakness?
+
+Answer: Strengths: communication. I'm open to change, I like change, I like working on new things, and I like taking on more ownership and building bigger projects.
+Weaknesses: I tend to take too much on myself. I've started not doing that, and if it ends up happening, I've started delegating. Also, sometimes I try to find the optimal solution for a problem that doesn't have one, when sometimes simple solutions just work.
+
+
+Question: Resume question: Which one are you?
+
+Answer: I'm a senior backend engineer: .NET and Azure, with generative AI as my focus. Cloud and DevOps are how I ship, not a separate identity. For each role I lead with the side that matches it.
+
+
+Question: Resume question: Which title is accurate?
+
+Answer: My title at Citrix is Senior Cloud Development Engineer. At UPMC it was Senior Full-Stack .NET Web Developer. "Senior Software Engineer" is the general level I'm applying at.
+
+
+Question: Resume question: Where did you use Terraform at work? What did you run on AWS and GCP?
+
+Answer: At work, most of our infrastructure was Azure, deployed through pipelines and Azure Policy as code; I've used Terraform mainly on TrueSpend, for Container Apps. On AWS and GCP at Citrix, my part was the FedRAMP work across the clouds: vulnerability fixes, inventory and compliance, not building the infrastructure from scratch.
+
+
+Question: Resume question: How do you balance side projects with a full-time job?
+
+Answer: They're on my own time and separate from work, and they make me better at it. I'm not leaving for TrueSpend; it's a side project (see A13).
+
+
+Question: Resume question: What is FedRAMP High, and what did you change?
+
+Answer: FedRAMP is the US government's security authorisation for cloud services; High is the level for the most sensitive unclassified data, about 400 controls compared with about 325 for Moderate. The hardest parts for us were vulnerability SLAs, boundary rules (no internet from inside) and change control. My part: fixing vulnerabilities, the asset inventory, policy as code, and cost work inside the boundary.
+
+
+Question: Resume question: The 4 vulnerabilities: each class, its fix, and how you prioritised?
+
+Answer: I tell it generically. TLS bypass: a client that skipped certificate validation; the fix is to always validate, with no override in prod. Command injection: user input reaching a shell command; the fix is no shell, and passing arguments as a list with an allow-list. IDOR: an endpoint that returned a record by id without checking the caller owns it; the fix is an ownership check in one shared place, plus a test for it. Authorization bypass: a route missing the policy; the fix is deny by default. I prioritised by exploitability and blast radius, and verified each fix with a test that reproduces the attack, then a clean rescan. The SLA was 30 days, and all four were fixed about a week early.
+
+
+Question: Resume question: Windows VMs to Linux pods, ~$20K a year?
+
+Answer: They were SMTP relays for outbound mail from inside the boundary; nothing needed Windows, so I moved them to Postfix containers on AKS. The $20K is the Windows licences and the VM compute we removed: 4 VMs at roughly $400 a month each. Rollback was a DNS switch back to the VMs, which I tested. Pods instead of Container Apps because we already ran AKS inside the boundary. Each pod has resource limits and liveness and readiness probes.
+
+
+Question: Resume question: TeamCity cleanup jobs: orphaned images?
+
+Answer: Orphaned means not used by any VM or scale set, not one of the latest 5 versions, and older than 30 days. It ran in dry-run mode for two weeks first. The $34K is about $24K from managed images and about $10K from old Compute Gallery versions (ST3).
+
+
+Question: Resume question: Python inventory of ~14K resources on Task Scheduler?
+
+Answer: Task Scheduler because that was the approved way to run it inside the boundary at the time; today I'd use Azure Automation. It handles Azure API throttling with retries and backoff, and writes results per subscription, so one failure doesn't lose the whole run. The gap is that nobody is alerted if it doesn't run; I'd add that. The outcome is a daily FedRAMP inventory instead of a manual monthly one.
+
+
+Question: Resume question: Azure Policy as code via Jenkins?
+
+Answer: Before, someone logged into a VM in the boundary, pulled the repo and ran the policies by hand, about an hour each time. Now a merge to main runs the pipeline, under 10 minutes. A bad policy is stopped by PR review and a what-if check in the pipeline before it applies; new policies start in audit mode before deny. Splunk ingestion is push because the data can't be pulled from outside the boundary.
+
+
+Question: Resume question: Azure OpenAI triage tool?
+
+Answer: Validated by running it side by side with the manual review for 2 weeks: it agreed on about 95% of about 400 vulnerabilities a week. Tagged resources skip the model entirely; the model only handles the untagged 15%, and low-confidence results go to a human queue. A wrong owner gets reassigned, and that fix goes back into the mappings. Structured JSON output, a few cents per daily run. No duplicate tickets: it checks for an open ticket with the same vulnerability and resource first. It runs on Azure OpenAI in Azure Government, inside the boundary (ST6).
+
+
+Question: Resume question: Design reviews, RegScale, incidents?
+
+Answer: I run a design review from a one-page doc: the problem, 2–3 options with trade-offs, and my recommendation; the review is about the trade-offs, not the details. RegScale: I recommended it for the long term because it maps assets to controls with an audit trail we'd otherwise have to build (ST4). Incident: ST24, minute by minute.
+
+
+Question: Resume question: Why leave after about a year?
+
+Answer: See A3: I want product-facing backend and AI work full time; nothing negative.
+
+
+Question: Resume question: Led platform initiatives: pick one?
+
+Answer: The search migration to Azure AI Search, end to end: the Solr vs. Azure decision, the index design, the sync tool, the data load, load tests and the rollout (ST8).
+
+
+Question: Resume question: 10 microservices, 25 workers, 8 databases?
+
+Answer: Owned means built, deployed, on call and the roadmap, with 2 other engineers. The services split by business area: members, care plans, search, integrations. They talk over REST for queries and NServiceBus events for changes. On-call was a weekly rotation. The worst break was the consumer vs. API deadlock (ST16).
+
+
+Question: Resume question: Wildcard search to Azure AI Search, >98%?
+
+Answer: From about 10 seconds at p95 to about 150 ms, at 200 requests a second in load tests. Wildcard search was slow because leading wildcards over large text can't use an index. The index uses standard analyzers on names and a custom one on notes. A custom sync tool keeps it in step with the database, rebuilding the whole document from its 10 tables on each change, with a version check. Not ADF because it copies in batches. The vector re-index used Azure OpenAI embeddings (deep dive 013).
+
+
+Question: Resume question: Mentoring and standards?
+
+Answer: Some senior engineers pushed back on stricter PR rules as slower; I agreed on a 24-hour review turnaround and kept PRs small, so it wasn't slower. Standards were enforced with analyzers in the build and a PR template, not just by asking. It worked: fewer bugs found by QA, about a third fewer over two PIs.
+
+
+Question: Resume question: Azure OpenAI natural-language queries?
+
+Answer: Users typed things like "diabetic members over 65 who missed a visit"; the model returned a JSON filter from an allow-list of fields, validated by our code, then shown to the user before running. No member data in the prompt, only the sentence and the schema. GPT-4o, for reliable structured output (ST13).
+
+
+Question: Resume question: Azure DevOps pipelines, 8–10 to under 2 minutes?
+
+Answer: Slow because every environment rebuilt from scratch with no caching. Now: build once, deploy the same artifact everywhere. Rollback is redeploying the previous artifact; slots were the next step.
+
+
+Question: Resume question: Angular and React with Redux?
+
+Answer: Be accurate: the React app used Redux; the Angular app used services with RxJS (or NgRx, if that's what it was).
+
+
+Question: Resume question: SQL Server, Cosmos DB, Redis; NServiceBus over RabbitMQ?
+
+Answer: SQL Server for relational member and care-plan data with transactions; Cosmos DB for high-volume event and audit documents that don't need joins; Redis as a cache-aside layer with TTLs, invalidated on update events. NServiceBus gave us retries, the error queue and the outbox, and handlers are idempotent because messages can be redelivered.
+
+
+Question: Resume question: Solr on OpenShift; multi-client SaaS?
+
+Answer: We moved off Solr because of the operations work (D2). The SaaS services used a shared database with a tenant id on every row, enforced in one place in the data layer.
+
+
+Question: Resume question: ~8 years at one employer?
+
+Answer: I grew there from developer to senior to owning a platform and leading a 12-person team; the role kept growing, so I stayed. I left for FedRAMP and cloud scale at Citrix.
+
+
+Question: Resume question: Stored procedures, +75% performance?
+
+Answer: A report query went from about 8 seconds to about 2. I measured it with the execution plan and SET STATISTICS TIME, then fixed it with a covering index and by rewriting a cursor as a set-based query.
+
+
+Question: Resume question: WCF today?
+
+Answer: No: for new services I'd use REST with ASP.NET Core, or gRPC between services. WCF only for maintaining old systems.
+
+
+Question: Resume question: WPF and MVVM?
+
+Answer: MVVM keeps the UI logic in a view model you can unit test, separate from the XAML.
+
+
+Question: Resume question: InRule?
+
+Answer: A business rules engine: business analysts change rules like eligibility without a code release.
+
+
+Question: Resume question: Why only one year?
+
+Answer: It was my first job; I moved to UPMC for a bigger, longer-term product to own.
+
+
+Question: Resume question: Byte AI architecture, SignalR, ~50 DAU?
+
+Answer: SwiftUI iOS and Next.js web, calling a .NET 9 API, with Postgres on Supabase plus pgvector, SignalR for chat and APNs for push. One API instance today, so no SignalR backplane yet; with more instances I'd add Redis as the backplane. About 50 DAU tells me people use it, but growth is the unsolved part.
+
+
+Question: Resume question: Hybrid search?
+
+Answer: Self-hosted embeddings so there's no per-call cost and nothing leaves my server. pgvector with an HNSW index, filters applied in SQL alongside it. RRF instead of score blending because vector and keyword scores aren't on the same scale. I judged quality with a set of about 50 test queries and checked the top 5 results.
+
+
+Question: Resume question: "For You" feed?
+
+Answer: Each user's interest vector is a weighted average of the embeddings of posts they liked or read, with older interactions counting less. New users pick topics at signup to start. To avoid a filter bubble, about 1 in 5 posts in the feed is from outside their interests.
+
+
+Question: Resume question: Gemini tagging and moderation?
+
+Answer: Two layers: a fast keyword and pattern check first, then Gemini classifies anything that passes. Flagged posts go to review instead of being deleted, so false positives can be undone. Under a tenth of a cent per post. Against prompt injection, the post text is passed as data, not instructions, and the output must match a fixed JSON schema.
+
+
+Question: Resume question: Blue-green with database migrations?
+
+Answer: Migrations are backward compatible (expand, then contract later), so both the blue and green versions can run against the same database during the switch.
+
+
+Question: Resume question: Infinity Finances?
+
+Answer: Monte Carlo with historical return and volatility assumptions, 5,000 runs, including sequence-of-returns risk. Gemini's extracted inputs are validated against a schema and shown to the user to confirm.
+
+
+Question: Resume question: TrueSpend?
+
+Answer: Background location uses significant-change updates, not constant GPS, to save battery, and only with the user's permission. Plaid tokens are stored encrypted server-side, never on the device. Stripe webhooks are the source of truth for which tier a user has. My co-founder owns product and the mobile app; I own the backend and infrastructure.
+
+
+Question: Resume question: Skills list: where did you use each?
+
+Answer: For each skill, one line: where and what. For example: HL7 at UPMC for health-data integrations, Trivy for container scanning in the Citrix pipelines, AppDynamics for monitoring at UPMC, OAuth/OIDC with Azure AD for our APIs, SignalR in Byte AI chat. Cut anything I can't back with a line like that.
+
+
+Question: Resume question: Why the switch from electrical engineering?
+
+Answer: I enjoyed the programming side of my degree most, so I moved into software, and the systems thinking came with me (F6).
+
+
+Question: Azure AI Search deep dive: walk me through your Azure AI Search project end to end?
+
+Answer: Problem and baseline: about 1,500 care managers and customer-service staff searched about 20 million member records by name, id and free-text notes. The old on-prem wildcard search took about 10 seconds at p95 and sometimes timed out at 30.
+Goal and constraints: under 1 second at p95; health data, so it stays in our Azure tenant with encryption and access control; a team of 4; done in about 4 months.
+Options: tuning SQL Server full-text (didn't help leading wildcards), staying on Solr (worked, but 2–3 days a month of operations), Azure AI Search (managed, the platform team's pick). For sync, Azure Data Factory or our own tool.
+Architecture: source SQL Server databases → change events on NServiceBus → my sync worker rebuilds the search document → Azure AI Search index (2 partitions, 3 replicas) → the search API → the UI.
+Hardest part: one document comes from about 10 tables, and events arrive concurrently and out of order. On any event, the worker re-reads all 10 tables and rebuilds the whole document, then writes it only if its version (the highest row version among the tables) is newer than the one in the index. So order doesn't matter, and a late event can't overwrite newer data.
+Re-index: for the vector re-index we added Azure OpenAI embeddings of the notes. I built a new index next to the old one, filled it, compared results, then switched the API's index name in config, with no downtime.
+Validation: Azure Load Testing at 200 requests a second, about 4 times peak: p95 about 150 ms, from about 10 seconds (more than 98% faster). A reconciliation job compares keys between the database and the index every night.
+What broke, what I'd redo: the initial load missed about 3,000 records because of a bug in my tool's counts (F1). I'd build the reconciliation from day one.
+
+
+Question: Azure AI Search deep dive, why: Why was it slow?
+
+Answer: Leading wildcards (*smith) can't use a B-tree index, so every query scanned large text columns. → An index didn't fix it, because a B-tree only helps with prefixes. → SQL Server full-text tokenises words but doesn't do partial matches inside words well, and it added load to the main database. → A separate search engine builds an inverted index made for this and takes the load off the database. → Azure AI Search over Solr because it's managed, and Solr cost us 2–3 days a month of operations.
+
+
+Question: Azure AI Search deep dive, why: Why a custom sync tool?
+
+Answer: One document comes from 10 tables that change through events. → ADF copies in batches on a schedule, so the index would be minutes behind and could join half-updated rows. → To know the index matches, a nightly job compares keys and versions. → If an event is lost, the nightly job finds the missing or stale document and rebuilds it. → To rebuild from scratch, I run the same tool over all keys into a new index and switch over.
+
+
+Question: Azure AI Search deep dive, why: How do you order events?
+
+Answer: I don't rely on order: each event triggers a full rebuild from current data. → If two updates race, both rebuild, and the version check keeps the newer one. → A delayed event just causes one extra rebuild with the same or newer data. → Yes, the index is eventually consistent. → Usually 2–5 seconds behind; an alert fires if lag passes 1 minute.
+
+
+Question: Azure AI Search deep dive, follow-up: 10× scale?
+
+Answer: add partitions for data size and replicas for query load; scale the sync workers out, partitioned by member id; cache the hot lookups to protect the database from rebuild reads.
+
+
+Question: Azure AI Search deep dive, follow-up: Cost?
+
+Answer: about $2K a month for the search service, against the servers and the 2–3 days a month of operations we stopped spending.
+
+
+Question: Azure AI Search deep dive, follow-up: Monitoring?
+
+Answer: index lag, failed rebuilds in the error queue, query latency p95, and the nightly reconciliation count.
+
+
+Question: Azure AI Search deep dive, follow-up: Security?
+
+Answer: encrypted at rest and in transit, private endpoint only, and security trimming: the API adds a filter for what each user is allowed to see.
+
+
+Question: Azure AI Search deep dive, follow-up: Alternatives?
+
+Answer: Elasticsearch or OpenSearch (more control, more operations), Postgres full-text (fine for small data), Cosmos DB search (if the data already lived there).
+
+
+Question: Byte AI deep dive: walk me through your Byte AI project end to end?
+
+Answer: Product and scale: a tech-focused social app on iOS and the web: post, search, follow topics, chat. About 50 daily active users and about 3,000 posts.
+Architecture: SwiftUI iOS app and Next.js web → .NET 9 API → PostgreSQL on Supabase with pgvector. SignalR for chat, APNs for push, Gemini for tagging and moderation, the embedding model running inside the API.
+Hybrid search: each post is embedded with nomic-embed-text (768 dimensions) through ONNX on my server and stored in pgvector with an HNSW index. A query runs a vector search and a Postgres full-text search, top 50 from each, then I merge them with Reciprocal Rank Fusion (k = 60). I judged quality with about 50 test queries, checking the top 5 results.
+"For You" feed: each user has an interest vector, a weighted average of the embeddings of posts they liked or read, with older ones counting less. The feed ranks recent posts (last 7 days) by cosine similarity to it, mixes in about 20% from other topics for variety, and new users start from the topics they pick at signup.
+Gemini pipeline: when a post is created, Gemini returns tags and a quality score as JSON. Moderation has two layers: a fast keyword and pattern filter, then Gemini's classification. Failures retry in the background, and the post stays hidden until it passes. Under a tenth of a cent per post.
+Release and ops: blue-green on Azure: deploy to the idle slot, test it, switch traffic, switch back if needed. Migrations are backward compatible so both versions work with the same database. GitHub Actions for the API, Vercel for the web, TestFlight for iOS. Monitoring with Application Insights.
+What I'd redo: start with Postgres full-text only and add vectors once I had users, and spend more time on distribution than on features.
+
+
+Question: Byte AI deep dive, why: Why self-host embeddings?
+
+Answer: No per-call cost and no dependency on a provider for every search. → ONNX runs the model fast on a CPU inside .NET, with no Python service. → nomic-embed-text is small, open and good on short English text. → Compute I already pay for, against a few dollars a month for an API at my scale; the bigger win is latency and independence. → To change models I'd re-embed all posts into a new column, switch queries over, then drop the old one.
+
+
+Question: Byte AI deep dive, why: Why hybrid, not vector only?
+
+Answer: Vectors miss exact terms like library names and version numbers; keyword search misses meaning. → RRF uses ranks, so I don't have to make cosine and full-text scores comparable. → On my 50 test queries, hybrid had the right post in the top 5 more often than either alone. → Very short or very new jargon still fails. → A re-ranker on the top 20 would fix most of those.
+
+
+Question: Byte AI deep dive, why: Why cosine similarity for the feed?
+
+Answer: It's simple, fast in pgvector, and works with the same embeddings as search. → After a like, the post's embedding is added to the user's interest vector with a high weight. → Variety: about 20% of the feed comes from outside the user's interests. → New users start from the topics they pick. → At 1M users, I'd precompute each user's feed in the background instead of computing it on every read.
+
+
+Question: Byte AI deep dive, follow-up: 10× / 1000×?
+
+Answer: pgvector is fine to a few million posts; beyond that a dedicated vector store. Several API instances need a Redis backplane for SignalR. Feeds get precomputed and cached.
+
+
+Question: Byte AI deep dive, follow-up: Cost?
+
+Answer: about $30 a month for hosting and under $5 for Gemini at today's volume.
+
+
+Question: Byte AI deep dive, follow-up: Monitoring?
+
+Answer: search latency, moderation false positives (posts restored after review), feed click-through.
+
+
+Question: Byte AI deep dive, follow-up: Security?
+
+Answer: user posts go to Gemini as data with a strict JSON output schema, so instructions hidden in a post can't change what the model does; anything that slips past moderation can be reported, and reported posts are hidden for review.
+
+
