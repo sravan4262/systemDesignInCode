@@ -1,112 +1,108 @@
-# SupportController: an agent with tools and a human approval step
+# SupportController: one agent, tools, human approval
 
 **Code:**
-- [SupportController.cs](SupportController.cs): the 2 endpoints and the system prompt.
-- [Support/AgentLoop.cs](../../Support/AgentLoop.cs): the loop itself (the core file).
-- [Support/SupportTools.cs](../../Support/SupportTools.cs): what the model may call.
-- [Support/RefundPolicy.cs](../../Support/RefundPolicy.cs): the 50 USD auto-refund limit.
-- [Support/ApprovalGate.cs](../../Support/ApprovalGate.cs): stops the agent once a human is needed.
-- [Domain/OrderStore.cs](../../Domain/OrderStore.cs): SQL, idempotent refunds.
+- [SupportController.cs](SupportController.cs): setup and endpoints.
+- [AgentLoop.cs](../../Support/AgentLoop.cs): the loop.
+- [SupportTools.cs](../../Support/SupportTools.cs): the tools.
+- [RefundPolicy.cs](../../Support/RefundPolicy.cs): the 50 USD auto-refund limit.
+- [ApprovalGate.cs](../../Support/ApprovalGate.cs): stops actions once a human is needed.
+- [OrderStore.cs](../../Domain/OrderStore.cs): SQL, idempotent refunds.
 
 **Endpoints:**
 - `POST /support/chat` (header `X-User-Id`) `{ conversationId, message }` → `{ answer, stopReason, approvalId, tokens, steps }`
-- `POST /support/approvals/{approvalId}/approve` (header `X-User-Role: support`): a human approves a big refund.
+- `POST /support/approvals/{id}/approve` (header `X-User-Role: support`): a human approves; the refund runs then.
 
-## What it is
+**In one line:** the model decides *which* step comes next; your code decides what's *allowed* and when to *stop*.
 
-A customer chats ("my mug arrived broken, refund me"). **The model decides which steps to take**: look up orders, refund, or just answer.
-**Your code decides what's allowed:** which tools exist, whose orders they touch, how much can be refunded without a human, and when the loop must stop.
+## Setup (per request)
 
-## The loop (happy path)
+- **Messages:**
+  - `System`: the rules, versioned `support-v1`.
+  - `User`: the customer's message.
+- **Tools, built for this `userId`:**
+  - `ListOrders` and `GetOrder` are reads.
+  - `RefundOrder` is the only write.
+- **`ApprovalGate`:** one per request; the tools set it, the loop checks it.
+- **Budget:**
+  - 8 steps.
+  - 20K tokens: input + output, summed over all calls.
+  - 60 s: one clock for the whole run.
 
-```
-POST /support/chat "order 123 arrived broken"
-        │
-        ▼
-┌─────────────────────────────────────────────┐
-│ AgentLoop (max 8 steps, 20k tokens, 60 s)   │
-│                                             │
-│   ask model (with tools) ──► answer? ──yes──┼──► { answer, stopReason: Answered }
-│        ▲                       │ no         │
-│        │                       ▼            │
-│        │            model asks for tool(s)  │
-│        │                       │            │
-│        │                       ▼            │
-│        └──── result ◄── run tool (our code) │
-└─────────────────────────────────────────────┘
-
-   e.g. step 1: GetOrder(123)           → "mug, total 30, refunded 0, delivered"
-        step 2: RefundOrder(123, 30, Damaged) → "refunded 30"   (≤ 50: automatic)
-        step 3: no tool calls            → "Done, 30 USD refunded."
-```
-
-## The approval path (refund over the limit)
+## The loop: `RunAsync`, called once per request
 
 ```
-RefundOrder(456, 120, Damaged)
-        │
-        ▼
-RefundPolicy: already refunded + 120 > 50 → NeedsApproval
-        │
-        ▼
-store.RequestApprovalAsync → "apr-1a2b"     gate.MarkWaiting("apr-1a2b")
-        │
-        ▼
-AgentLoop sees gate.IsWaiting:
-  - skips any remaining tool calls
-  - one last model call with NO tools (it can only write text)
-        │
-        ▼
-{ answer: "A team member will review it within 24 hours", stopReason: AwaitingApproval, approvalId }
-
-Later:  POST /support/approvals/apr-1a2b/approve  (role = support) → refund runs
+┌► 1. GetResponseAsync(messages, tools)   → tool calls OR text
+│  2. add reply as Assistant; add tokens
+│  3. no tool calls?            → return Answered
+│  4. foreach call: run the C# method, add the result as Tool   (every call id needs a result)
+│  5. gate ON?                  → skip remaining calls, one last call with NO tools → AwaitingApproval
+└─ 6. otherwise loop, so the model reads the results and picks the next step
 ```
 
-## Other ways the loop stops
-
-`AgentLoop` never runs forever. Each case below returns a hand-off message ("a support team member will follow up"):
-
-| Stop reason | When |
+| Stop | When |
 |---|---|
-| `MaxSteps` | 8 rounds without a final answer |
-| `TokenBudget` | more than 20,000 tokens used |
-| `Timeout` | 60 seconds passed |
+| `Answered` | the model replies with no tool calls |
+| `AwaitingApproval` | a refund is waiting for a human |
+| `MaxSteps` / `TokenBudget` / `Timeout` | over 8 steps / 20K tokens / 60 s |
 | `RepeatedCall` | the same tool with the same arguments twice, so it's stuck |
 
-A tool **error** doesn't stop the loop. It goes back to the model as text ("error: amount must be at most 30"), so the model can correct itself.
+Every stop other than `Answered` and `AwaitingApproval` returns a hand-off message, not a 500. Tool errors don't stop the loop; they go back to the model as text so it can correct itself.
 
-## What you're learning
+## Example: "get me order details for 123 and 456"
 
-1. **Agent vs. workflow.**
-   - Here the *model* picks the next step from the results so far.
-   - Use an agent when the steps differ per case. Otherwise use a [workflow](TicketsController.md).
-2. **A hand-written agent loop.**
-   - Ask → tool calls → run → send results back → repeat.
-   - It's written by hand (not `UseFunctionInvocation`) so *your* code controls when it stops.
-3. **Guardrails are in code, not in the prompt.** The prompt says "refund only delivered orders", but the code enforces it:
-   - **Least privilege:** only 3 tools (2 reads, 1 write). No "update order" or "run SQL".
-   - **Identity from the request, not the model:** tools are built per request with the real `userId`. The model can't act for another user.
-     - "Not found" and "not yours" give the same answer, so it reveals nothing.
-   - **Enums for inputs:** `RefundReason` is an enum, so the model can only pick a valid reason.
-4. **Human in the loop.**
-   - Up to 50 USD per *order* (counted across calls, Fix 1) is automatic. More needs a person.
-   - Once a refund is waiting for a person, the agent takes no more actions (`ApprovalGate`, Fix 2).
-5. **Idempotency.**
-   - The key is `conversationId:orderId:amount`, so a repeated call refunds once.
-   - In SQL, the "enough left?" check and the update are one statement, so there's no race.
-6. **Budgets and stop reasons.** Every agent needs limits on steps, tokens and time, plus a clear reason why it stopped.
+```
+System:    rules
+User:      "get me order details for 123 and 456"
+Assistant: [call_1 GetOrder(123), call_2 GetOrder(456)]     ← step 1
+Tool:      call_1 → "order 123: Mug, 30 USD, delivered"
+Tool:      call_2 → "order 456: Lamp, 15 USD, delivered"
+Assistant: "Order 123: Mug… Order 456: Lamp…"              ← step 2, no calls → Answered
+```
 
-## Test cases to think about
+**Refunds:**
+- **30 USD:** `GetOrder` → `RefundOrder` → 0 + 30 ≤ 50, so refunded now (one SQL transaction) → answer. 3 model calls.
+- **80 USD:** `GetOrder` → `RefundOrder` → over 50:
+  1. A pending row is created and the gate is set ON.
+  2. One last model call with no tools.
+  3. `AwaitingApproval` is returned with the `approvalId`.
+  4. Later a human approves: one transaction deletes the pending row and runs the refund.
 
-- Refund 40 three times on the same order → the 1st is automatic, the 2nd needs approval (40 + 40 > 50). Fix 1.
-- Refund over 50 → `AwaitingApproval`. The answer must not say "refunded". Fix 2.
-- Alice asks about Bob's order → "order not found".
-- Refund an order that isn't delivered yet → "can't refund: order is shipped".
-- The model repeats the same `RefundOrder` call → `RepeatedCall` stop. The idempotency key also prevents a double refund.
-- Approve with role ≠ support → 403.
+## Key ideas
+
+1. **Agent vs. workflow:** use an agent when the steps differ per case; otherwise a [workflow](TicketsController.md).
+2. **Guardrails in code, not in the prompt:**
+   - Identity comes from the request.
+   - "Not found" is returned for both a missing order and someone else's order.
+   - Reasons are an enum.
+   - Amounts are checked.
+3. **Human in the loop:**
+   - Up to 50 USD per order is automatic.
+   - More needs approval.
+   - The gate stops further actions.
+4. **Idempotency:**
+   - The key is `conversationId:orderId:amount`.
+   - In SQL, the "enough left?" check and the update are one statement.
+5. **Budgets and traces:** traces record each model call and each tool call, plus the stop reason and cost.
+6. **Prompt vs. code:**
+   - The prompt prevents made-up answers ("never guess").
+   - The code prevents harmful actions.
+
+**Interview line:**
+> "A single agent. In a loop, the model either asks for tools or answers. My code runs the tools and feeds the results back. Reads are free; writes are limited in code, with big refunds going to a human and a gate that stops further actions. Budgets stop runaway loops, and traces show every call and its cost."
+
+**Known gap:** `RefundPolicy` ignores *pending* approvals. While 80 USD is pending, a new request can still auto-refund 40 USD. Fix: count pending amounts, or send every refund to approval while one is pending.
+
+## Test cases
+
+- Refund 40 twice on one order: the 2nd needs approval (40 + 40 > 50).
+- Refund over 50: `AwaitingApproval`, and the answer must not say "refunded".
+- Alice asks about Bob's order: "order not found".
+- The order isn't delivered yet: "can't refund".
+- The same `RefundOrder` call twice: `RepeatedCall`, and only one refund thanks to the key.
+- Approve with role ≠ support: 403.
 
 ## Quick check
 
-1. Why not let the model call `RefundOrder` for any amount and rely on the prompt to be careful?
-2. Why does the last model call after `MarkWaiting` have no tools?
+1. Why not let the model refund any amount and trust the prompt?
+2. Why does the last call after `MarkWaiting` have no tools?
 3. When would you turn this agent into a workflow?
