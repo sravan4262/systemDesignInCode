@@ -147,7 +147,7 @@ I start these once the revision days are finished, in this order (learner, 2026-
 | 6 | — | ATM: 6.5 | Ticketmaster: 7 (waiting room, outbox payment; multi-seat atomic op + late payment open) | hold → dispense → confirm, reverse on jam; Guid from the caller; machine picks the notes |
 | 7 | — | Hotel Booking: 6 (reserve marks without checking; no dates in search) | Payment system: 6.5 (key to provider, InProgress first, async payout; unknown/timeout, outbox, ledger, batch payout open) | check + act in one lock; caller key; server computes amount; seen key → return saved result |
 | 8 | rest | — | — | |
-| 9 | | | | |
+| 9 | A1 summary: 8 (agent loop; quick checks open) | — | Notification: 7 (API: idempotency key, audience, status; campaign burst math, storage ×10 slip, provider-timeout dupes, local time) · Top-K: 6.5 (final design ~7.5–8; Redis = approximate, regional per-ad totals not top-100s, grace period, billing from raw clicks) | estimation slips; add durability before being pushed |
 | 10 | | | | |
 | 11 | | | | |
 | 12 | | | | |
