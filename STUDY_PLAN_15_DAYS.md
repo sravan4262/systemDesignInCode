@@ -42,13 +42,15 @@ HLDs go in case order. Days 1–2 also had revision (done).
 ### Days 16–20: revision
 **2–3 hours a day**, going over when a day needs it. Each day starts with the topic list; you choose detailed or high level per topic (pick high level where you're already strong).
 
-| Day | Date | Revise | Checkpoint |
-|---|---|---|---|
-| 16 | Thu 12-17 | M6, M7, M8, M9, M10 | 10 questions |
-| 17 | Fri 12-18 | M11, M12, M13, M14, M15 | 10 questions |
-| 18 | Sat 12-19 | M16, M17, M18 | 10 questions |
-| 19 | Sun 12-20 | M19 patterns, M20, M21 (Phase 4 is covered by the days 9–13 walkthrough) | 10 questions |
-| 20 | Mon 12-21 | Phase 5: `behavioral.md` 001–018 | 10 questions |
+| Day | Date | Revise | Checkpoint | Then on the website |
+|---|---|---|---|---|
+| 16 | Thu 12-17 | M6, M7, M8, M9, M10 | 10 questions | 03 Data: SQL vs NoSQL, Indexes, Storage Engines, Replication, Sharding · 02 Scaling: Caching, Content Delivery · 04 Communication: Message Queues, Pub/Sub & Events · 06 Architecture: Batch & Stream Processing |
+| 17 | Fri 12-18 | M11, M12, M13, M14, M15 | 10 questions | 06 Architecture: Sagas & Distributed Tx · 03 Data: Transactions & Isolation · 05 Reliability: Timeouts & Retries, Rate Limiting, Observability · 07 Security: Authentication, Authorization, Encryption & Secrets · 04 Communication: REST, RPC & GraphQL · 08 Shipping: Testing |
+| 18 | Sat 12-19 | M16, M17, M18 | 10 questions | 01 Foundations: How a Request Travels, Latency & Throughput, Napkin Math · 02 Scaling: Vertical vs Horizontal, Load Balancing, Stateless Services · 03 Data: Consistent Hashing, Unique IDs at Scale, CAP & Consistency, Consensus & Leaders · 06 Architecture: Monolith vs Microservices, Service Discovery |
+| 19 | Sun 12-20 | M19 patterns, M20, M21 (Phase 4 is covered by the days 9–13 walkthrough) | 10 questions | 09 Whole Systems: HLD & LLD, URL Shortener, News Feed, Chat System · 04 Communication: Real-time Updates · 03 Data: Files & Media · 05 Reliability: Redundancy & Failover · 08 Shipping: CI/CD & Deployments |
+| 20 | Mon 12-21 | Phase 5: `behavioral.md` 001–018 | 10 questions | — (behavioral) |
+
+**Website (learner, 2026-12-15):** after each day's revision, go through the matching lessons of [Designed to Scale](https://designed-to-scale.vercel.app/#/request-lifecycle/1), an interactive course with animated diagrams. Lesson URLs are `#/<lesson-id>/1`.
 
 ## AI block (days 9–15)
 ### Walkthrough of the Phase 4 code, one controller group a day (days 9–13)
