@@ -150,10 +150,10 @@ I start these once the revision days are finished, in this order (learner, 2026-
 | 7 | — | Hotel Booking: 6 (reserve marks without checking; no dates in search) | Payment system: 6.5 (key to provider, InProgress first, async payout; unknown/timeout, outbox, ledger, batch payout open) | check + act in one lock; caller key; server computes amount; seen key → return saved result |
 | 8 | rest | — | — | |
 | 9 | A1 summary: 8 (agent loop; quick checks open) | — | Notification: 7 (API: idempotency key, audience, status; campaign burst math, storage ×10 slip, provider-timeout dupes, local time) · Top-K: 6.5 (final design ~7.5–8; Redis = approximate, regional per-ad totals not top-100s, grace period, billing from raw clicks) | estimation slips; add durability before being pushed |
-| 10 | | | | |
-| 11 | | | | |
-| 12 | | | | |
-| 13 | | | | |
+| 10 | A2 walkthrough (multi-agent, case, memory): not scored | — | Dropbox: 6.5 | |
+| 11 | A3: evals summary 8 (traces, MCP walked through) | — | Google Docs: 6 (collaborative) | |
+| 12 | R1: upload flow 7.5 · ask flow 7 | — | AI chat over company docs: 6.5 (docs 50 TB not 200, LLM cost, webhooks, perms on docs not chunks, tenant tiers) | correctness/scale only after a push |
+| 13 | P1: guardrails 7 · security 6 (instructions ≠ fix; code enforces) · cost levers 8 · one-line summary 8 | — | Tenant rollouts: 6.5 (canary + stop publishing, pause flag, version table in tenant DB, scheduler for windows; user updates over-fanned, not merged into one pipeline) | ask "fails halfway / wrong but succeeds?" before drawing |
 | 14 | | | | |
 | 15 | | | | |
 | 16 | | — | — | |
