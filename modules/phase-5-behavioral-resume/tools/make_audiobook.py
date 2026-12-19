@@ -3,8 +3,9 @@
 Usage (from modules/phase-5-behavioral-resume/):
     python3 -m venv .venv && .venv/bin/pip install edge-tts   # once; needs ffmpeg (brew install ffmpeg)
     .venv/bin/python tools/make_audiobook.py behavioral-qa.txt "Behavioral interview QA.m4b"
+    .venv/bin/python tools/make_audiobook.py technical-qa.txt "Technical interview QA.m4b"
 
-Questions are read by Ava, answers by Andrew. Clips are cached in the system temp dir;
+Questions are read by Ava, answers by Andrew. Clips are cached in the system temp dir, one folder per output file;
 delete that folder (printed at start) after editing answers so changed clips are regenerated.
 The .m4b is gitignored. Note: the text is sent to Microsoft's speech service.
 """
@@ -12,7 +13,8 @@ import asyncio, re, subprocess, sys, os, tempfile
 import edge_tts
 
 SRC, OUT = sys.argv[1], sys.argv[2]
-WORK = os.path.join(tempfile.gettempdir(), 'behavioral-tts-work')
+NAME = os.path.splitext(os.path.basename(OUT))[0]
+WORK = os.path.join(tempfile.gettempdir(), re.sub(r'\W+', '-', NAME).lower() + '-tts-work')
 print('clip cache:', WORK)
 os.makedirs(WORK, exist_ok=True)
 QV, AV = 'en-US-AvaNeural', 'en-US-AndrewNeural'
@@ -73,7 +75,7 @@ for i, (q, a) in enumerate(pairs):
     chapters.append((start, t, title))
 open(f'{WORK}/list.txt', 'w').write('\n'.join(lst))
 
-meta = [';FFMETADATA1', 'title=Behavioral interview Q&A', 'artist=Interview prep', 'album=Behavioral interview Q&A', 'genre=Audiobook']
+meta = [';FFMETADATA1', f'title={NAME}', 'artist=Interview prep', f'album={NAME}', 'genre=Audiobook']
 for s, e, ti in chapters:
     ti = ti.replace('=', '\\=').replace(';', '\\;').replace('#', '\\#')
     meta += ['[CHAPTER]', 'TIMEBASE=1/1000', f'START={int(s*1000)}', f'END={int(e*1000)}', f'title={ti}']

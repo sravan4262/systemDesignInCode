@@ -3,6 +3,8 @@
 Direct "explain X" or "how would you do Y" questions, such as "How do you secure an API?" or "SQL vs. NoSQL?". They come up in technical screens and hiring-manager rounds. These are different from behavioral questions ("tell me about a time…") and from system design ("design X").
 
 ## Format
+**Answers:** spoken drafts for every question below are in [technical-answers.md](technical-answers.md), same section order (`technical-qa.txt` is the plain-text export for audio).
+
 Everything lives in this one doc: the question bank below, grouped by area. When I answer a question, I write the answer under it using this block:
 
 ```
