@@ -6,12 +6,14 @@ GET {{host}}/triage/data
 ### 2. Daily run
 POST {{host}}/triage/run
 
-### Expected: overdue 6, resources 4, aiCalls 2
+### Expected: overdue 10, resources 8, aiCalls 6, ticketed 6, review 2
 ### r-payments-api (V-1, V-7) → 1 PAY ticket (tag)     r-orders-db (V-2) → 1 ORD ticket (tag)
 ### r-pay-batch-01 (V-3, V-6) → 1 PAY ticket (ai)      r-shared-vm-07 (V-4) → human review (low confidence)
+### Same subscription (sub-daas), different teams:
+### r-ns-api → NET     r-vda-image → CVAD     r-auth-token → CORE     r-daas-util → human review (no clear clue)
 ### V-5 not due → not listed
 
-### 3. Run again: everything is "skipped (already handled)", no new tickets
+### 3. Run again: overdue 0, everything is already ticketed or queued, no new tickets
 POST {{host}}/triage/run
 
 ### 4. Tickets and the review queue
@@ -25,3 +27,17 @@ POST {{host}}/triage/review/r-shared-vm-07/approve
 Content-Type: application/json
 
 { "team": "platform" }
+
+### 6. Traces: tokens, cost, time and every decision, newest run first
+GET {{host}}/triage/traces
+
+### ---- Failure demos: restart the app before each one, so there is work to do ----
+
+### 7a. Jira down → run: tagged and AI-owned resources are "retry next run" (takes ~3 s: 3 attempts)
+POST {{host}}/triage/demo/jira/Down
+
+### 7b. Jira back → run again: 6 tickets, aiCalls 0 (the owner was cached)
+POST {{host}}/triage/demo/jira/Ok
+
+### 8. Jira creates the issue but the reply is lost → run: still 6 tickets, no duplicate
+POST {{host}}/triage/demo/jira/LostReply
