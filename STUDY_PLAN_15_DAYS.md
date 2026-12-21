@@ -154,8 +154,8 @@ I start these once the revision days are finished, in this order (learner, 2026-
 | 11 | A3: evals summary 8 (traces, MCP walked through) | — | Google Docs: 6 (collaborative) | |
 | 12 | R1: upload flow 7.5 · ask flow 7 | — | AI chat over company docs: 6.5 (docs 50 TB not 200, LLM cost, webhooks, perms on docs not chunks, tenant tiers) | correctness/scale only after a push |
 | 13 | P1: guardrails 7 · security 6 (instructions ≠ fix; code enforces) · cost levers 8 · one-line summary 8 | — | Tenant rollouts: 6.5 (canary + stop publishing, pause flag, version table in tenant DB, scheduler for windows; user updates over-fanned, not merged into one pipeline) | ask "fails halfway / wrong but succeeds?" before drawing |
-| 14 | | | | |
-| 15 | | | | |
+| 14 | V1 triage built, walked through in discussion: not scored | — | Job scheduler: 6.5 (outbox, Redis sorted set by next run, one poller per shard with a lease; spike design came step by step) | who updates state, and what if it dies right there? |
+| 15 | V2 triage built and redesigned (mapping + teams tables, one lookup tool, triage queue): not scored | — | Hybrid router: skipped | triage guide quick checks |
 | 16 | | — | — | |
 | 17 | | — | — | |
 | 18 | | — | — | |
