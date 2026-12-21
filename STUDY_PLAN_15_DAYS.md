@@ -37,7 +37,7 @@ HLDs go in case order. Days 1–2 also had revision (done).
 | 12 | Sun 12-13 | — | — | — | R1 Rag: Documents + Ask | AI chat over company docs (case 12) |
 | 13 | Mon 12-14 | — | — | — | P1 ProductionAi: Guardrails + Security + Cost | Tenant rollouts (new, M19 S8–S9) |
 | 14 | Tue 12-15 | — | — | — | V1 vuln agent: design + tagged path + Jira | Job scheduler (M20) |
-| 15 | Wed 12-16 | — | — | — | V2 vuln agent: untagged AI path + daily run | Hybrid router (M25) |
+| 15 | Wed 12-16 | — | — | — | V2 vuln agent: untagged AI path + daily run | ~~Hybrid router (M25)~~ (skipped, learner 2026-12-21) |
 
 ### Days 16–20: revision
 **2–3 hours a day**, going over when a day needs it. Each day starts with the topic list; you choose detailed or high level per topic (pick high level where you're already strong).
@@ -102,7 +102,7 @@ The agent from my resume (ST6 / I7 in `behavioral.md` section 009), rebuilt with
 - [ ] **M21** (day 19): multi-region, multi-tenancy, containers, K8s gaps, compute, delivery, trade-offs
 
 ### Phase 4
-Not revised: covered by the walkthrough on days 9–13 (A1–A3 = M24, R1 = M22–M23, P1 = M25). `ai-chat-company-docs` is the day 12 HLD and `hybrid-router` the day 15 HLD.
+Not revised: covered by the walkthrough on days 9–13 (A1–A3 = M24, R1 = M22–M23, P1 = M25). `ai-chat-company-docs` is the day 12 HLD and ~~`hybrid-router` the day 15 HLD~~ (skipped).
 
 ### Phase 5 (`modules/phase-5-behavioral-resume/behavioral.md`; numbers are its sections)
 - [ ] **001–004** (day 20): start here, growth, conflict, ownership: say each saved answer aloud; B1 under 3 min
