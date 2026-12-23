@@ -5,10 +5,12 @@
 **Changed 2026-12-11 (learner):** the AI block is now days 8–12 walking through all three Phase 4 projects (`Phase4.Agents`, `Phase4.Rag`, `Phase4.ProductionAi`), one group of controllers a day, then day 13 as a buffer and days 14–15 for the vulnerability-triage agent (cut from 5 days to 2). Revision (days 16–19) covers Phases 1–3 concepts only; Phase 4 is covered by the walkthrough.
 
 **Changed 2026-12-11 (learner, later):** day 8 is a rest day. The Notification system and Top-K HLDs are merged into day 9. The AI buffer is removed, so the walkthrough is now days 9–13 and the vulnerability-triage agent stays on days 14–15.
-- **Days 1–15 (Dec 2–16):** practice. Days 1–2 also had revision. From day 3: LLD (35 min, days 2–7) → **AI block (60 min, days 9–15)** → HLD (55 min) → wrap up (10 min). About 1.5–3 hours.
-- **Days 16–20 (Dec 17–21):** revision. Claude lists the day's topics, the learner picks detailed or high level for each, then one checkpoint (10 questions, 20 min). About 2–3 hours; can go over when a day needs it.
 
-After this plan (learner, 2026-12-10): behavioral questions (Phase 5) first, then Phase 6 (AI coding), then Phase 7 (mocks) at the very end; see "After day 20" below.
+**Changed 2026-12-23 (learner):** days 16–20 revise Phases 1–4, one phase a day (Phase 2 gets two): day 16 = Phase 1, days 17–18 = Phase 2, day 19 = Phase 3, day 20 = Phase 4. Each day: revise → Designed to Scale lessons → checkpoint. Phase 5 (behavioral) moves to after day 20. Days 16–20 now run Dec 23–27.
+- **Days 1–15 (Dec 2–16):** practice. Days 1–2 also had revision. From day 3: LLD (35 min, days 2–7) → **AI block (60 min, days 9–15)** → HLD (55 min) → wrap up (10 min). About 1.5–3 hours.
+- **Days 16–20 (Dec 23–27):** revision of Phases 1–4. Claude lists the day's topics, the learner picks detailed or high level for each → the matching Designed to Scale lessons, for visuals → one checkpoint (10 questions, 20 min). About 3+ hours; can go over when a day needs it.
+
+After this plan (learner, 2026-12-10): behavioral questions (Phase 5, moved out of day 20 on 2026-12-23) first, then Phase 6 (AI coding), then Phase 7 (mocks) at the very end; see "After day 20" below.
 
 ## How each block works
 - **1. Revision:** first Claude lists the day's topics (by module); the learner picks, per topic, **detailed** or **high level**; then go through them one topic at a time, using each README and its files.
@@ -39,16 +41,18 @@ HLDs go in case order. Days 1–2 also had revision (done).
 | 14 | Tue 12-15 | — | — | — | V1 vuln agent: design + tagged path + Jira | Job scheduler (M20) |
 | 15 | Wed 12-16 | — | — | — | V2 vuln agent: untagged AI path + daily run | ~~Hybrid router (M25)~~ (skipped, learner 2026-12-21) |
 
-### Days 16–20: revision
-**2–3 hours a day**, going over when a day needs it. Each day starts with the topic list; you choose detailed or high level per topic (pick high level where you're already strong).
+### Days 16–20: revision of Phases 1–4
+**3+ hours a day**, going over when a day needs it. Order each day: **revise** (topic list first; you choose detailed or high level per topic) → **website** lessons, for a visual take on what you just revised → **checkpoint**. Weak spots from PROGRESS.md are folded into the revision.
 
-| Day | Date | Revise | Checkpoint | Then on the website |
-|---|---|---|---|---|
-| 16 | Thu 12-17 | M6, M7, M8, M9, M10 | 10 questions | 03 Data: SQL vs NoSQL, Indexes, Storage Engines, Replication, Sharding · 02 Scaling: Caching, Content Delivery · 04 Communication: Message Queues, Pub/Sub & Events · 06 Architecture: Batch & Stream Processing |
-| 17 | Fri 12-18 | M11, M12, M13, M14, M15 | 10 questions | 06 Architecture: Sagas & Distributed Tx · 03 Data: Transactions & Isolation · 05 Reliability: Timeouts & Retries, Rate Limiting, Observability · 07 Security: Authentication, Authorization, Encryption & Secrets · 04 Communication: REST, RPC & GraphQL · 08 Shipping: Testing |
-| 18 | Sat 12-19 | M16, M17, M18 | 10 questions | 01 Foundations: How a Request Travels, Latency & Throughput, Napkin Math · 02 Scaling: Vertical vs Horizontal, Load Balancing, Stateless Services · 03 Data: Consistent Hashing, Unique IDs at Scale, CAP & Consistency, Consensus & Leaders · 06 Architecture: Monolith vs Microservices, Service Discovery |
-| 19 | Sun 12-20 | M19 patterns, M20, M21 (Phase 4 is covered by the days 9–13 walkthrough) | 10 questions | 09 Whole Systems: HLD & LLD, URL Shortener, News Feed, Chat System · 04 Communication: Real-time Updates · 03 Data: Files & Media · 05 Reliability: Redundancy & Failover · 08 Shipping: CI/CD & Deployments |
-| 20 | Mon 12-21 | Phase 5: `behavioral.md` 001–018 | 10 questions | — (behavioral) |
+| Day | Date | Revise | Weak spots | Then on the website | Checkpoint |
+|---|---|---|---|---|---|
+| 16 | Wed 12-23 | **Phase 1:** M1, M2, M3, M5 (SOLID, patterns, LLD approach, async, DI, GC, EF) | M2 open items Q3, Q5, Q10 | 09 Whole Systems: HLD & LLD | 10 questions |
+| 17 | Thu 12-24 | **Phase 2:** M6, M7, M8, M9, M10 | CP2 retry list | 03 Data: SQL vs NoSQL, Indexes, Storage Engines, Replication, Sharding · 02 Scaling: Caching, Content Delivery · 04 Communication: Message Queues, Pub/Sub & Events · 06 Architecture: Batch & Stream Processing | 10 questions |
+| 18 | Fri 12-25 | **Phase 2:** M11, M12, M13, M14, M15 | CP2 retry list; job scheduler gaps (lease, poller dies between publish and update) | 06 Architecture: Sagas & Distributed Tx · 03 Data: Transactions & Isolation · 05 Reliability: Timeouts & Retries, Rate Limiting, Observability · 07 Security: Authentication, Authorization, Encryption & Secrets · 04 Communication: REST, RPC & GraphQL · 08 Shipping: Testing | 10 questions |
+| 19 | Sat 12-26 | **Phase 3:** M16, M17, M18, M19 patterns, M20, M21 | M17's 4 unanswered done-when questions | 01 Foundations: How a Request Travels, Latency & Throughput, Napkin Math · 02 Scaling: Vertical vs Horizontal, Load Balancing, Stateless Services · 03 Data: Consistent Hashing, Unique IDs at Scale, CAP & Consistency, Consensus & Leaders, Files & Media · 06 Architecture: Monolith vs Microservices, Service Discovery · 04 Communication: Real-time Updates · 05 Reliability: Redundancy & Failover · 08 Shipping: CI/CD & Deployments · 09 Whole Systems: URL Shortener, News Feed, Chat System | 10 questions |
+| 20 | Sun 12-27 | **Phase 4:** M22, M23, M24, M25 + the triage design | Triage quick checks; M22 retry Q1–Q3; TTFT vs. total time; precision/recall | — (none mapped) | 10 questions |
+
+Day 19 is the heaviest: if it runs long, finish its website lessons on day 20.
 
 **Website (learner, 2026-12-15):** after each day's revision, go through the matching lessons of [Designed to Scale](https://designed-to-scale.vercel.app/#/request-lifecycle/1), an interactive course with animated diagrams. Lesson URLs are `#/<lesson-id>/1`.
 
@@ -69,9 +73,9 @@ The agent from my resume (ST6 / I7 in `behavioral.md` section 009), rebuilt with
 
 ## What to revise, by folder
 ### Phase 1
-- [x] **M1** (day 1): README; `SolidPrinciples/`: encapsulation, SRP, OCP, LSP, ISP, DIP
-- [x] **M2** (day 1; checkpoint dropped by choice): README; `DesignPatterns/`: Strategy, Factory, Builder, Singleton, Adapter, Observer, Command, Chain of Responsibility, State, Repository/UoW. Open items: Q3, Q5, Q10
-- [ ] **M3**, one problem per session:
+- [ ] **M1** (day 1, again day 16): README; `SolidPrinciples/`: encapsulation, SRP, OCP, LSP, ISP, DIP
+- [ ] **M2** (day 1, again day 16; checkpoint dropped by choice): README; `DesignPatterns/`: Strategy, Factory, Builder, Singleton, Adapter, Observer, Command, Chain of Responsibility, State, Repository/UoW. Open items: Q3, Q5, Q10
+- [ ] **M3** (day 16: the LLD approach + the problems below), one problem per session:
   - [x] Parking Lot (day 2): `ParkingLotDesign.cs`; allocation race, double exit
   - [ ] Movie Ticket (day 3): ShowSeat, atomic hold (Ticketmaster HLD is day 6)
   - [ ] ~~Expense Sharing (day 5)~~: on hold for this plan (learner, 2026-12-07)
@@ -79,40 +83,40 @@ The agent from my resume (ST6 / I7 in `behavioral.md` section 009), rebuilt with
   - [x] Hotel Booking (day 7, 6/10): RoomInventory per night, all nights or none
   - [ ] Notification Service (day 4): only clarified so far; finish the design; compare with the notification HLD (day 9)
 - **M4** concurrency: not in this plan (learned in other sessions)
-- [x] **M5** (day 2): README; `M05.Api`, `M05.Runtime`. The 6 hot topics, then a first pass on GC, ValueTask, Options, EF tracking
+- [ ] **M5** (day 2, again day 16): README; `M05.Api`, `M05.Runtime`. The 6 hot topics, then a first pass on GC, ValueTask, Options, EF tracking
 
 ### Phase 2 (also use `phase-7-mocks/checkpoints/CP2-mock.md` as the weak list)
-- [ ] **M6** (day 16): README; `sharding-request-flow.md`; `HashShardRouting`, `ReadWriteRouting`, `ShardRouting`, `ShardedApi`, `TenantMove`
-- [ ] **M7** (day 16): storage engines, document modelling, Cosmos, Cassandra, search sync
-- [ ] **M8** (day 16): caching patterns, invalidation, stampede, hot keys, Redis down
-- [ ] **M9** (day 16): queue vs. pub/sub, exchanges, acks, ordering, DLQ
-- [ ] **M10** (day 16): partitions, groups, offsets, acks/ISR, exactly-once scope
-- [ ] **M11** (day 17): `Outbox.cs`, `Inbox.cs`, failure catalog
-- [ ] **M12** (day 17): Saga vs. 2PC, choreography vs. orchestration, compensation
-- [ ] **M13** (day 17): `BucketedInventory.cs`, `Resilience.cs`; deadlocks, fencing, retries, breaker order
-- [ ] **M14** (day 17): `Bola.cs`, `IdempotencyMiddleware.cs`; OAuth/PKCE, JWT, BFF, pagination
-- [ ] **M15** (day 17): `Tracing.cs`; logs, metrics, testing
+- [ ] **M6** (day 17): README; `sharding-request-flow.md`; `HashShardRouting`, `ReadWriteRouting`, `ShardRouting`, `ShardedApi`, `TenantMove`
+- [ ] **M7** (day 17): storage engines, document modelling, Cosmos, Cassandra, search sync
+- [ ] **M8** (day 17): caching patterns, invalidation, stampede, hot keys, Redis down
+- [ ] **M9** (day 17): queue vs. pub/sub, exchanges, acks, ordering, DLQ
+- [ ] **M10** (day 17): partitions, groups, offsets, acks/ISR, exactly-once scope
+- [ ] **M11** (day 18): `Outbox.cs`, `Inbox.cs`, failure catalog
+- [ ] **M12** (day 18): Saga vs. 2PC, choreography vs. orchestration, compensation
+- [ ] **M13** (day 18): `BucketedInventory.cs`, `Resilience.cs`; deadlocks, fencing, retries, breaker order
+- [ ] **M14** (day 18): `Bola.cs`, `IdempotencyMiddleware.cs`; OAuth/PKCE, JWT, BFF, pagination
+- [ ] **M15** (day 18): `Tracing.cs`; logs, metrics, testing
 
 ### Phase 3
-- [ ] **M16** (day 18): README; `amazon-request-flow`, `capacity-per-layer-azure`, `request-path-azure`, `snapshare-sizing`
-- [ ] **M17** (day 18): `ConsistentHashing.cs`; consistency, quorums, Raft, Bloom; the 4 unanswered done-when questions
-- [ ] **M18** (day 18): contexts, aggregates, architecture styles, migrations; skipped checks
+- [ ] **M16** (day 19): README; `amazon-request-flow`, `capacity-per-layer-azure`, `request-path-azure`, `snapshare-sizing`
+- [ ] **M17** (day 19): `ConsistentHashing.cs`; consistency, quorums, Raft, Bloom; the 4 unanswered done-when questions
+- [ ] **M18** (day 19): contexts, aggregates, architecture styles, migrations; skipped checks
 - [ ] **M19** (day 19): patterns 1–7; its 9 saved cases are the daily HLDs
 - [ ] **M20** (day 19): the 4 done-when questions; `job-scheduler` is the day 14 HLD
 - [ ] **M21** (day 19): multi-region, multi-tenancy, containers, K8s gaps, compute, delivery, trade-offs
 
 ### Phase 4
-Not revised: covered by the walkthrough on days 9–13 (A1–A3 = M24, R1 = M22–M23, P1 = M25). `ai-chat-company-docs` is the day 12 HLD and ~~`hybrid-router` the day 15 HLD~~ (skipped).
+- [ ] **M22–M25** (day 20): revise the concepts, using the walkthrough on days 9–13 (A1–A3 = M24, R1 = M22–M23, P1 = M25) and the triage build (days 14–15). `ai-chat-company-docs` is the day 12 HLD and ~~`hybrid-router` the day 15 HLD~~ (skipped).
 
-### Phase 5 (`modules/phase-5-behavioral-resume/behavioral.md`; numbers are its sections)
-- [ ] **001–004** (day 20): start here, growth, conflict, ownership: say each saved answer aloud; B1 under 3 min
-- [ ] **005–009** (day 20): execution, influence, ambiguity, customer, AI: saved answers aloud; outline the untold ⭐ stories G1, E1, C1; fix I2 (specific miss)
-- [ ] **010–011** (day 20): process and openers; A7, then draft A1, A2, A3
-- [ ] **012–014** (day 20): weakest resume lines, then outline both deep dives; list what is still ❓
-- [ ] **015–018** (day 20): read leveling, resume rewrite, job search, negotiation; list the to-dos
+### Phase 5 (`modules/phase-5-behavioral-resume/behavioral.md`; numbers are its sections): after day 20 (moved 2026-12-23)
+- [ ] **001–004** (after day 20): start here, growth, conflict, ownership: say each saved answer aloud; B1 under 3 min
+- [ ] **005–009** (after day 20): execution, influence, ambiguity, customer, AI: saved answers aloud; outline the untold ⭐ stories G1, E1, C1; fix I2 (specific miss)
+- [ ] **010–011** (after day 20): process and openers; A7, then draft A1, A2, A3
+- [ ] **012–014** (after day 20): weakest resume lines, then outline both deep dives; list what is still ❓
+- [ ] **015–018** (after day 20): read leveling, resume rewrite, job search, negotiation; list the to-dos
 
 ## If you run short
-Days 1–15: never drop the HLD. Days 16–20: never drop the checkpoint; shorten the re-reading instead (take the checkpoint first, then read only what you missed).
+Days 1–15: never drop the HLD. Days 16–20: never drop the checkpoint; shorten the re-reading and the website first (or take the checkpoint first, then read only what you missed).
 
 ## After day 20: Phases 5, 6 and 7
 I start these once the revision days are finished, in this order (learner, 2026-12-10):
