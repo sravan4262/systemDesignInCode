@@ -6,6 +6,8 @@
 
 **Changed 2026-12-11 (learner, later):** day 8 is a rest day. The Notification system and Top-K HLDs are merged into day 9. The AI buffer is removed, so the walkthrough is now days 9–13 and the vulnerability-triage agent stays on days 14–15.
 
+**Progress 2026-12-25 (learner):** day 16 revision skipped (learner felt good on Phase 1; no checkpoint). Day 17: M6 revised in depth → `m06-databases-sharding/replication-and-sharding.md` (9 sections) + `hash-sharding-guide.md` (naive / buckets / consistent hashing; `ConsistentHashRing` added to `HashShardRouting.cs`, 4→5 shards moved 79.8% / 19.8% / 20.5%); M7 skipped; M8 → `m08-redis-caching/redis-caching-guide.md`. **M9–M12 skipped by the learner. Next session starts at M13** (then M14, M15 → Designed to Scale lessons for days 17–18 → one Phase 2 checkpoint), then day 19 = Phase 3.
+
 **Changed 2026-12-23 (learner):** days 16–20 revise Phases 1–4, one phase a day (Phase 2 gets two): day 16 = Phase 1, days 17–18 = Phase 2, day 19 = Phase 3, day 20 = Phase 4. Each day: revise → Designed to Scale lessons → checkpoint. Phase 5 (behavioral) moves to after day 20. Days 16–20 now run Dec 23–27.
 - **Days 1–15 (Dec 2–16):** practice. Days 1–2 also had revision. From day 3: LLD (35 min, days 2–7) → **AI block (60 min, days 9–15)** → HLD (55 min) → wrap up (10 min). About 1.5–3 hours.
 - **Days 16–20 (Dec 23–27):** revision of Phases 1–4. Claude lists the day's topics, the learner picks detailed or high level for each → the matching Designed to Scale lessons, for visuals → one checkpoint (10 questions, 20 min). About 3+ hours; can go over when a day needs it.
@@ -86,14 +88,14 @@ The agent from my resume (ST6 / I7 in `behavioral.md` section 009), rebuilt with
 - [ ] **M5** (day 2, again day 16): README; `M05.Api`, `M05.Runtime`. The 6 hot topics, then a first pass on GC, ValueTask, Options, EF tracking
 
 ### Phase 2 (also use `phase-7-mocks/checkpoints/CP2-mock.md` as the weak list)
-- [ ] **M6** (day 17): README; `sharding-request-flow.md`; `HashShardRouting`, `ReadWriteRouting`, `ShardRouting`, `ShardedApi`, `TenantMove`
-- [ ] **M7** (day 17): storage engines, document modelling, Cosmos, Cassandra, search sync
-- [ ] **M8** (day 17): caching patterns, invalidation, stampede, hot keys, Redis down
-- [ ] **M9** (day 17): queue vs. pub/sub, exchanges, acks, ordering, DLQ
-- [ ] **M10** (day 17): partitions, groups, offsets, acks/ISR, exactly-once scope
-- [ ] **M11** (day 18): `Outbox.cs`, `Inbox.cs`, failure catalog
-- [ ] **M12** (day 18): Saga vs. 2PC, choreography vs. orchestration, compensation
-- [ ] **M13** (day 18): `BucketedInventory.cs`, `Resilience.cs`; deadlocks, fencing, retries, breaker order
+- [x] **M6** (day 17, done 12-25: replication + hash sharding guides): README; `sharding-request-flow.md`; `HashShardRouting`, `ReadWriteRouting`, `ShardRouting`, `ShardedApi`, `TenantMove`
+- [ ] **M7** (day 17, skipped by the learner): storage engines, document modelling, Cosmos, Cassandra, search sync
+- [x] **M8** (day 17, done 12-25: `redis-caching-guide.md`): caching patterns, invalidation, stampede, hot keys, Redis down
+- [ ] **M9** (day 17, skipped by the learner): queue vs. pub/sub, exchanges, acks, ordering, DLQ
+- [ ] **M10** (day 17, skipped by the learner): partitions, groups, offsets, acks/ISR, exactly-once scope
+- [ ] **M11** (day 18, skipped by the learner): `Outbox.cs`, `Inbox.cs`, failure catalog
+- [ ] **M12** (day 18, skipped by the learner): Saga vs. 2PC, choreography vs. orchestration, compensation
+- [ ] **M13** (day 18, **next: start here**): `BucketedInventory.cs`, `Resilience.cs`; deadlocks, fencing, retries, breaker order
 - [ ] **M14** (day 18): `Bola.cs`, `IdempotencyMiddleware.cs`; OAuth/PKCE, JWT, BFF, pagination
 - [ ] **M15** (day 18): `Tracing.cs`; logs, metrics, testing
 
@@ -160,8 +162,8 @@ I start these once the revision days are finished, in this order (learner, 2026-
 | 13 | P1: guardrails 7 · security 6 (instructions ≠ fix; code enforces) · cost levers 8 · one-line summary 8 | — | Tenant rollouts: 6.5 (canary + stop publishing, pause flag, version table in tenant DB, scheduler for windows; user updates over-fanned, not merged into one pipeline) | ask "fails halfway / wrong but succeeds?" before drawing |
 | 14 | V1 triage built, walked through in discussion: not scored | — | Job scheduler: 6.5 (outbox, Redis sorted set by next run, one poller per shard with a lease; spike design came step by step) | who updates state, and what if it dies right there? |
 | 15 | V2 triage built and redesigned (mapping + teams tables, one lookup tool, triage queue): not scored | — | Hybrid router: skipped | triage guide quick checks |
-| 16 | | — | — | |
-| 17 | | — | — | |
+| 16 | Revision skipped (learner felt good on Phase 1); no checkpoint | — | — | |
+| 17 | M6 + M8 revised into guides (not scored); M7, M9, M10 skipped; checkpoint after M15 | — | — | |
 | 18 | | — | — | |
 | 19 | | — | — | |
 | 20 | | — | — | |
